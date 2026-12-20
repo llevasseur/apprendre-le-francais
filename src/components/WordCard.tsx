@@ -1,5 +1,6 @@
 import type { Word } from '../data/words/types.ts';
-import { WordSpeakButton } from './WordSpeakButton.tsx';
+import { KnownToggle } from './KnownToggle.tsx';
+import { SpeakButton } from './SpeakButton.tsx';
 
 export function wordLabel(word: Word): string {
   return word.feminine ? `${word.fr}, ${word.feminine}` : word.fr;
@@ -13,7 +14,7 @@ export function WordCard({ word }: { word: Word }) {
         <p className='word-fr' lang='fr'>
           {label}
         </p>
-        <WordSpeakButton text={label} />
+        <SpeakButton text={label} />
       </div>
       <p className='word-en'>{word.en}</p>
       {word.note ? <p className='word-note'>{word.note}</p> : null}
@@ -22,10 +23,11 @@ export function WordCard({ word }: { word: Word }) {
           <p className='word-example-fr' lang='fr'>
             {word.example.fr}
           </p>
-          <WordSpeakButton text={word.example.fr} size='example' />
+          <SpeakButton text={word.example.fr} variant='quiet' />
         </div>
         <p className='word-example-en'>{word.example.en}</p>
       </div>
+      <KnownToggle kind='word' itemId={word.id} label={label} />
     </li>
   );
 }

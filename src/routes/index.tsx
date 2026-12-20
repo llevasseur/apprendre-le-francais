@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { CarryLink } from '../components/CarryLink.tsx';
 import { verbs } from '../data/verbs.ts';
 import { sections } from '../lib/sections.ts';
 
@@ -26,6 +27,7 @@ function Home() {
           </li>
         ))}
       </ul>
+      <CarryLink />
     </>
   );
 }

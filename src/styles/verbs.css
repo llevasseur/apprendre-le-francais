@@ -251,19 +251,6 @@
   padding-inline-end: var(--space-3);
 }
 
-.verb-card-speak {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  color: var(--bleu);
-  cursor: pointer;
-}
-
 .verb-card-example {
   display: flex;
   align-items: center;
@@ -289,8 +276,7 @@
     background: var(--glace);
   }
 
-  .verb-card-pronoun:hover,
-  .verb-card-speak:hover {
+  .verb-card-pronoun:hover {
     background: var(--patinoire);
   }
 }
@@ -444,8 +430,7 @@
   .verbes-flip-link,
   .verb-list-link,
   .verb-card-chip,
-  .verb-card-pronoun,
-  .verb-card-speak {
+  .verb-card-pronoun {
     transition: background-color var(--motion-quick) ease-out;
   }
 }

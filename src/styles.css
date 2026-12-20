@@ -108,6 +108,132 @@ a {
   cursor: pointer;
 }
 
+/* Hidden on screen, read by a screen reader. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Speak button, on every page: a 40px square, quiet until hovered. */
+.speak-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  background: var(--glace);
+  color: var(--bleu);
+  cursor: pointer;
+}
+
+.speak-button[data-variant="quiet"] {
+  border-color: transparent;
+  background: none;
+}
+
+@media (hover: hover) {
+  .speak-button:hover {
+    border-color: var(--bleu);
+    background: var(--patinoire);
+  }
+}
+
+.speak-button:active {
+  background: var(--bleu);
+  color: var(--glace);
+}
+
+/* Je le sais: the progress mark on a verb, pronoun or word (ADR 0004). */
+.known-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  background: var(--glace);
+  color: var(--encre-2);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.known-toggle svg {
+  flex: none;
+  opacity: 0.3;
+}
+
+.known-toggle[aria-pressed="true"] {
+  border-color: var(--juste);
+  background: var(--juste);
+  color: var(--glace);
+}
+
+.known-toggle[aria-pressed="true"] svg {
+  opacity: 1;
+}
+
+/* On the blue verb-card band. */
+.known-toggle[data-tone="band"] {
+  border-color: var(--glace);
+  background: transparent;
+  color: var(--glace);
+}
+
+.known-toggle[data-tone="band"][aria-pressed="true"] {
+  background: var(--juste);
+}
+
+@media (hover: hover) {
+  .known-toggle:hover {
+    border-color: var(--bleu);
+  }
+
+  .known-toggle[aria-pressed="true"]:hover {
+    border-color: var(--nuit);
+  }
+
+  .known-toggle[data-tone="band"]:hover {
+    border-color: var(--glace);
+    background: var(--nuit);
+  }
+
+  .known-toggle[data-tone="band"][aria-pressed="true"]:hover {
+    background: var(--juste);
+  }
+}
+
+.known-count {
+  color: var(--encre-2);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.known-count-number {
+  color: var(--bleu);
+}
+
+.known-count[data-some] .known-count-number {
+  color: var(--juste);
+}
+
 /* Shell: the top bar, the section tabs and the page */
 .topbar {
   background: var(--bleu);
@@ -296,6 +422,40 @@ a {
   }
 }
 
+/* Home: the carry link to another device */
+.carry {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--glace);
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+}
+
+.carry-row {
+  display: flex;
+  gap: var(--space-2);
+  max-width: var(--measure);
+}
+
+.carry-link {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  background: var(--patinoire);
+  color: var(--nuit);
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+}
+
+.carry-warning {
+  color: var(--encre-2);
+  font-size: var(--step--1);
+}
+
 /* Section stubs, not-found and error */
 .stub,
 .notice {
@@ -318,7 +478,9 @@ a {
 /* Transitions on hover and press */
 @media (prefers-reduced-motion: no-preference) {
   .tab,
-  .section-card {
+  .section-card,
+  .speak-button,
+  .known-toggle {
     transition:
       background-color var(--motion-quick) ease-out,
       border-color var(--motion-quick) ease-out,

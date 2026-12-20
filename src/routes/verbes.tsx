@@ -1,6 +1,7 @@
 import { useHotkeys } from '@tanstack/react-hotkeys';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { KnownCount, KnownToggle } from '../components/KnownToggle.tsx';
 import { TenseTables } from '../components/TenseTables.tsx';
 import { VerbCard } from '../components/VerbCard.tsx';
 import { VerbList, VerbPicker } from '../components/VerbList.tsx';
@@ -15,6 +16,8 @@ const section = sectionById('verbes');
 
 /** Number keys 1 to 5 pick the tenses in chip order. */
 const TENSE_KEYS = ['1', '2', '3', '4', '5'] as const;
+
+const VERB_IDS = orderedVerbs().map((verb) => verb.id);
 
 export const Route = createFileRoute('/verbes')({
   validateSearch: validateVerbSearch,
@@ -63,6 +66,7 @@ function Verbes() {
           Tap a pronoun to follow it from verb to verb.
           <span className='verbes-keys'> Keys: ← → flip, 1–5 pick a tense.</span>
         </p>
+        <KnownCount kind='verb' itemIds={VERB_IDS} />
       </header>
 
       <VerbList verbs={verbs} current={verb} />
@@ -106,6 +110,7 @@ function Verbes() {
           onTense={pickTense}
           onPronoun={togglePronoun}
           onFlip={flip}
+          mark={<KnownToggle kind='verb' itemId={verb.id} label={verb.infinitive} tone='band' />}
         />
       </div>
 

@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import { KnownCount } from '../components/KnownToggle.tsx';
 import { WordCard } from '../components/WordCard.tsx';
-import { wordThemes } from '../data/words/index.ts';
+import { wordsOf, wordThemes } from '../data/words/index.ts';
 import { isTheme, pageTitle, sectionById } from '../lib/sections.ts';
 import wordsCss from '../styles/words.css?url';
 
@@ -23,6 +24,7 @@ export const Route = createFileRoute('/mots/$theme')({
 function Mots() {
   const { theme, section } = Route.useLoaderData();
   const words = wordThemes[theme];
+  const wordIds = wordsOf(words).map((word) => word.id);
   return (
     <article className='words'>
       <header className='words-intro'>
@@ -33,6 +35,7 @@ function Mots() {
           The examples are written the way people talk, so you’ll see <i lang='fr'>pis</i> for <i lang='fr'>et</i>, and
           the <i lang='fr'>ne</i> dropped from negatives.
         </p>
+        <KnownCount kind='word' itemIds={wordIds} />
       </header>
       {words.groups.map((group) => (
         <section key={group.id} className='words-group' aria-labelledby={`${theme}-group-${group.id}`}>

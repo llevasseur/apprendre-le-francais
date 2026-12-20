@@ -14,13 +14,30 @@ Run these before every commit. CI runs the same list.
 
 | Command           | Checks                                                                   |
 | ----------------- | ------------------------------------------------------------------------ |
-| `pnpm check`      | Biome lint and format                                                    |
+| `pnpm check`      | Biome lint and format, then `pnpm check:words` (vocabulary ids)          |
 | `pnpm generate`   | Writes `src/routeTree.gen.ts`, which typecheck needs                     |
 | `pnpm typecheck`  | `tsc --noEmit`                                                           |
 | `pnpm build`      | The production build                                                     |
 | `pnpm docs:check` | The `docs/` listings match the files. Run after any change under `docs/` |
 
-`pnpm format` fixes what `pnpm check` reports.
+`pnpm format` fixes what Biome reports.
+
+## Local database
+
+None of the gates needs a database. With no `DATABASE_URL` the server functions return
+`offline` and the site keeps marks in `localStorage`. CI builds it that way.
+
+To sync marks to Neon while running `pnpm dev`:
+
+1. Copy `.dev.vars.example` to `.dev.vars` and set `DATABASE_URL` to a Neon connection
+   string. The Cloudflare Vite plugin passes it to the Worker's `env`. `.dev.vars` is
+   gitignored.
+2. Run `pnpm db:migrate` with the same URL, exported or in `.env` (see `.env.example`). It
+   applies `drizzle/` and prints the target host, never the password. When it fails it
+   exits 1 with the cause.
+
+After a change to `src/db/schema.ts`, run `pnpm db:generate` and commit the new SQL in
+`drizzle/` with it.
 
 ## CI on GitHub Actions
 

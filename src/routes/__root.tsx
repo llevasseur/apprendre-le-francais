@@ -4,16 +4,24 @@ import {
   HeadContent,
   Link,
   Scripts,
+  useNavigate,
   useRouter,
 } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
+import { isLearnerId } from '../lib/marks.ts';
+import { startProgress } from '../lib/progress.ts';
 import { sections } from '../lib/sections.ts';
 import appCss from '../styles.css?url';
 
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,400..900&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap';
 
+/** `?learner=<id>` is the carry link (ADR 0004). Anything but a valid id is dropped. */
+type RootSearch = { learner?: string };
+
 export const Route = createRootRoute({
+  validateSearch: (search: Record<string, unknown>): RootSearch =>
+    isLearnerId(search.learner) ? { learner: search.learner } : {},
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
@@ -64,10 +72,24 @@ function RootDocument({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className='page'>{children}</main>
+        <ProgressSync />
         <Scripts />
       </body>
     </html>
   );
+}
+
+/** Loads saved marks after hydration, and adopts a carry link's id then strips it from the URL. */
+function ProgressSync() {
+  const { learner } = Route.useSearch();
+  const navigate = useNavigate();
+  useEffect(() => {
+    startProgress(learner);
+    if (learner) {
+      void navigate({ to: '.', search: (prev) => ({ ...prev, learner: undefined }), replace: true });
+    }
+  }, [learner, navigate]);
+  return null;
 }
 
 function NotFound() {
