@@ -72,16 +72,30 @@ new token goes into `src/styles.css` and this document in the same commit.
 
 ## The verb card
 
-Open. Two treatments are drawn and the owner has not chosen yet:
+The owner chose the **sweater band** over the flag cross on 2026-12-20. Specimen:
+`docs/design/specimens/sweater-band.html`.
 
-- **Sweater band.** A red header with a white-piped blue band carries the verb name. The
-  table sits on white below, with a thick blue rule between singular and plural.
-  Specimen: `docs/design/specimens/sweater-band.html`.
-- **Flag cross.** The card is the flag: four blue quadrants, with the white cross as the
-  gap. Singular sits left of the cross and plural right. The verb name shrinks to fit
-  its quadrant. Specimen: `docs/design/specimens/flag-cross.html`.
+The card on `/verbes` is the one loud element. Everything around it stays quiet.
 
-Whichever wins is the one loud element. Everything around it stays quiet.
+- **Header.** A `--rouge` field holds a `--bleu` band piped in `--glace` above and below.
+  The band carries the lowercase infinitive in Big Shoulders 900 at `--step-4`, the
+  position ("3 / 29"), and a slot at its end for a per-verb mark keyed by the verb `id`.
+  The English gloss sits under the band in italics.
+- **Tense chips.** Five tabs, at least 40px tall, with `aria-selected` on the current
+  one. Arrow keys move between them.
+- **Table.** One row per pronoun, built from `conjugate()` and `withPronoun()`. Pronoun
+  labels are `--bleu` toggle buttons that follow a pronoun from verb to verb. A 5px
+  `--bleu` rule splits singular from plural. Each row has a speak button when the
+  browser can speak.
+- **Foot.** The example sentence, its English, and a speak button.
+
+Under 600px the card stands alone under a previous, picker, next row. From 600px the
+verb list sits beside it. Over 960px all five tenses of the current verb follow as
+compact tables. Styles live in `src/styles/verbs.css`. `pnpm verbs:print` prints every
+generated form for review.
+
+The flag-cross specimen, `docs/design/specimens/flag-cross.html`, is kept only as a
+record of the treatment that lost. Nothing builds from it.
 
 ## Rules
 
