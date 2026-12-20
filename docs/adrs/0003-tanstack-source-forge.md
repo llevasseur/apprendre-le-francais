@@ -10,9 +10,10 @@ timestamp: 2026-12-20
 
 ## Status
 
-Accepted, not yet in effect. The owner is on the TanStack Source waitlist, so the
-repository is local only until access arrives. The service is in private beta, so
-expect its commands to change.
+Accepted, not yet in effect. The owner is on the TanStack Source waitlist. Until access
+arrives, [ADR 0005](0005-github-hosts-the-repository-ci-and-deploy-until-tanstack-source-access-arrives.md)
+supersedes it in part: the repository, CI and deploy live on GitHub. The service is in
+private beta, so expect its commands to change.
 
 ## Context
 
