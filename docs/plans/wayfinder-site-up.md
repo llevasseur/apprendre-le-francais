@@ -1,0 +1,115 @@
+---
+type: plan
+title: Wayfinder — site up
+description: Campaign map for getting the Apprendre le français site built, saved to Neon and deployed.
+tags: [wayfinder]
+timestamp: 2026-12-20
+---
+
+# Wayfinder — Site up
+
+**Slug:** `site-up`
+**Integration branch:** `main` (this campaign is cut from it and merges back into it; the planning and campaign PRs target it)
+**Base branch:** `wayfinder/site-up` (cut from the integration branch above; every ticket PR targets it)
+**Unattended:** `yes` (fixed at start by whether `--unattended` was typed there; `yes` means the kickoff prompt below resumes this campaign unattended)
+**Plans directory:** `docs/plans`
+**Started:** 2026-12-20
+**Goal:** Ship the mobile-first Quebec French site (pronouns, sweater-band verb cards, three vocabulary themes, progress saved to Neon) with GitHub Actions CI and a Cloudflare Worker deploy.
+
+> Ephemeral scaffolding, on a schedule. Every `site-up-*.md` plan beside this file stays here for the
+> campaign's life — marked done once its task lands — so any task can be restarted from what was
+> asked. The final ticket `site-up-zz` deletes them all; this map goes when the wayfinder closes. The
+> durable output is the merged code and the repo's ADRs, design and workflow docs.
+
+Decisions this campaign rests on, made by `/dev` and not yet ratified:
+[ADR 0004](../adrs/0004-progress-saved-in-neon-postgres-under-an-anonymous-learner-id.md),
+[ADR 0005](../adrs/0005-github-hosts-the-repository-ci-and-deploy-until-tanstack-source-access-arrives.md),
+[ADR 0006](../adrs/0006-quebec-usage-references-and-the-unverified-vocabulary-notice.md).
+
+Waves (file-scope lanes): 01 and 02 together; then 03, 04 and 05 together; then 06; then 07; then zz.
+
+## Agent kickoff prompt
+
+Paste this into an agent CLI from the repository root to begin or resume execution:
+
+```text
+Continue the `site-up` wayfinder in this repository.
+
+Read the repository instructions, the wayfinder workflow at ~/.claude/commands/wayfinder.md, and the
+campaign map at docs/plans/wayfinder-site-up.md. Inspect the live Git and worktree state before
+making changes.
+
+Execute the next unblocked active task from the map. A task is eligible when its status is one of:
+never started, deliberately paused, stopped because a usage window ran out (and that window has
+since reset), or marked for redoing differently. Never re-execute a task a human rejected — that
+one needs a new human decision or a rewritten plan, so report it and pick another.
+
+The campaign's final task — the one numbered `zz`, which deletes the campaign's plan files — is
+executed only once it is the last active task left. Skip it while any other task is still active,
+and never treat it as done work or drop it from the map: it is the only thing that removes the
+plan files, so a campaign that skips it leaves its scaffolding in the repository permanently.
+
+Before choosing a task, repair any task marked in progress that no run is actually behind — check
+for a live worktree, a recently pushed branch, or an open pull request. A run stopped by a usage
+window usually never gets the turn in which it would have recorded that, so a task can sit marked
+in progress with nothing running it, and skipping it every time is how a campaign stalls with every
+row marked in progress and nothing executing. Where a run is behind it, leave it. Where none is,
+read the branch and rewrite the status: stopped with work in hand becomes stopped-by-usage-window
+with a note saying no status was recorded, and stopped with nothing worth resuming becomes never
+started. Repair every such row first, then pick a task from the repaired map.
+
+Read its linked plan completely, mark it in progress, then run the task workflow against the plan's
+criteria with the campaign base branch as its base, so the work happens in an isolated worktree and
+is carried through cleanup and a pull request. Retarget that pull request to the campaign base
+branch if the task workflow opened it against the default branch. Follow every repository
+verification, documentation, and visual-proof requirement.
+
+If you stop before the pull request is open, set the task's status to say why — deliberately paused,
+or stopped because the usage window ran out — with a short note, rather than leaving it marked in
+progress.
+
+When reporting back, include the task completed, verification results, the pull-request link, and
+any remaining risks or decisions.
+
+This campaign is recorded as unattended in the map header above, so resume it that way: type this
+workflow's `--unattended` flag on the invocation you run. That routes the ticket through the
+merge-through runner, which resolves conflicts, waits for checks, retargets the pull request onto
+the campaign base branch, and merges it there. Do not stop at the open pull request — carry the
+ticket through to merged, and never leave it targeting the default branch. Include the merge in
+what you report back.
+```
+
+## Active tasks
+
+| # | Task | Plan | Branch | Status | Note |
+|---|------|------|--------|--------|------|
+| 01 | app-shell | [site-up-01-app-shell](site-up-01-app-shell.md) | `task/site-up-01-app-shell` | todo | |
+| 02 | ci-and-forge | [site-up-02-ci-and-forge](site-up-02-ci-and-forge.md) | `task/site-up-02-ci-and-forge` | todo | |
+| 03 | pronouns-page | [site-up-03-pronouns-page](site-up-03-pronouns-page.md) | `task/site-up-03-pronouns-page` | todo | |
+| 04 | verb-cards | [site-up-04-verb-cards](site-up-04-verb-cards.md) | `task/site-up-04-verb-cards` | todo | |
+| 05 | vocabulary | [site-up-05-vocabulary](site-up-05-vocabulary.md) | `task/site-up-05-vocabulary` | todo | |
+| 06 | progress-neon | [site-up-06-progress-neon](site-up-06-progress-neon.md) | `task/site-up-06-progress-neon` | todo | |
+| 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | todo | |
+| zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
+
+<!--
+Status is exactly one of these six:
+  todo          — never started; nothing to resume. Pick it up.
+  in-progress   — a ticket run is executing it now. Leave it alone.
+  paused        — deliberately stopped, resumable as-is. Pick it back up.
+  blocked-limit — the usage window ran out mid-run; nothing is wrong with the
+                  work. Resume it once the window resets.
+  rejected      — a human reviewed it and turned it down. Do NOT retry it; it
+                  needs a new human decision or a rewritten plan.
+  redo          — the work landed but must be done again differently. Restart
+                  it from the plan.
+Note is required for blocked-limit, rejected, and redo; empty for the rest.
+
+The `zz` row is this campaign's final ticket. It always sorts last, it is executed
+after every other task, and it deletes every plan in this directory. Do not drop it:
+nothing else removes them, so without it they outlive the campaign permanently.
+-->
+
+## Completed
+
+<!-- newest first; one entry appended per task completion -->
