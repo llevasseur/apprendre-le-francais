@@ -1,0 +1,45 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions: {}
+
+# A new push to a PR cancels that PR's older run.
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # Before setup-node, so the pnpm cache `packageManager` turns on can find pnpm.
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Biome
+        run: pnpm check
+      # The release binary, pinned by version and checksum. Bump both together.
+      - name: Install okq
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/okq.tar.gz" https://github.com/mikevalstar/okq/releases/download/v0.5.0/okq-x86_64-unknown-linux-gnu.tar.gz
+          echo "d59039629e0b88a3c86e3c7c51308772c1d4a900674c1dbdec45d6430d236c45  $RUNNER_TEMP/okq.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/okq.tar.gz" -C "$RUNNER_TEMP" okq
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Docs listings
+        run: pnpm docs:check
+      # Writes src/routeTree.gen.ts, which is gitignored and which typecheck needs.
+      - name: Generate the route tree
+        run: pnpm generate
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build
+        run: pnpm build
