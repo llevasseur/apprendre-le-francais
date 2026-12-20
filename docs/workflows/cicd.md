@@ -1,7 +1,7 @@
 ---
 type: workflow
 title: CI/CD
-description: The checks every change passes, how to run them locally, and how CI runs them on TanStack Source.
+description: The checks every change passes, how to run them locally, and how GitHub Actions runs them on each pull request.
 tags: [ci, process]
 timestamp: 2026-12-20
 ---
@@ -22,18 +22,27 @@ Run these before every commit. CI runs the same list.
 
 `pnpm format` fixes what `pnpm check` reports.
 
-## CI on TanStack Source
+## CI on GitHub Actions
 
-`.source/workflows/pr.ts` defines one workflow, `pr`, with one job, `check`. It runs on
-every pull request to `main` and every push to `main`.
+`.github/workflows/checks.yml` runs one job, `checks`, on every pull request, whatever
+its base branch. A new push to a pull request cancels that pull request's older run.
 
-- `src ci plan` reads the workflows and lists their jobs. Run it after editing one.
-- `src ci run pr check` runs the job on your computer.
-- `src watch checks <pr-number> --exit-status` waits for a pull request's checks.
+The job installs with `pnpm install --frozen-lockfile` on Node 24, then runs
+`pnpm check`, `pnpm docs:check`, `pnpm generate`, `pnpm typecheck` and `pnpm build`.
+It installs `okq` from its GitHub release, pinned by version and checksum. Bump both
+together.
 
-The job may reach only the hosts in its `egress` list, today `registry.npmjs.org`.
+The workflow grants no permissions by default and the job reads only the repository
+contents. Every action is pinned to a full commit SHA.
 
-`pnpm docs:check` is not in CI yet, because the CI image has no `okq`.
+To watch a pull request's checks, run `gh pr checks <number> --watch`.
+
+## TanStack Source (dormant)
+
+`.source/workflows/pr.ts` is the CI for TanStack Source. It does not run until Source
+access arrives ([ADR 0005](../adrs/0005-github-hosts-the-repository-ci-and-deploy-until-tanstack-source-access-arrives.md)).
+Gates added to `checks.yml` are not copied there, so bring it up to date at
+switch-back.
 
 ## Deploy
 

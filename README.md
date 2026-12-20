@@ -4,7 +4,8 @@ Quebec French for friends, verbs first. Short lessons on the pronouns, conjugati
 tables you can flip through, and the words for a family Christmas, a job in software
 and a trip to a small Quebec town.
 
-Status: the repository, tooling and design system are in place. The lessons are next.
+Status: the repository is on GitHub, and GitHub Actions checks every pull request. The
+lessons, progress sync and deploy are next.
 
 ## Run it
 
@@ -34,8 +35,9 @@ Then open http://localhost:3200.
 ## How it is built
 
 - [TanStack Start](https://tanstack.com/start) with TanStack Router, on a Cloudflare Worker.
-- [TanStack Source](https://source.tanstack.com) will host it, with CI in `.source/workflows/`. The
-  repository is local only until beta access arrives.
+- GitHub hosts the repository, and GitHub Actions runs the checks in `.github/workflows/` on
+  every pull request. [TanStack Source](https://source.tanstack.com) takes over once beta
+  access arrives; its CI waits, dormant, in `.source/workflows/`.
 - Biome for lint and format.
 - Docs in `docs/`, an [okq](https://github.com/mikevalstar/okq) bundle. Start with
   [the index](docs/index.md) and [the design system](docs/design/design-system.md).

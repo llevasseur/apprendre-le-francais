@@ -2,8 +2,8 @@
 
 Apprendre le français is a small website that teaches Quebec French to the owner and
 their friends: pronouns, verb conjugations to flip through, and vocabulary for family
-Christmas, work in software, and travel in small-town Quebec. No accounts, no database.
-Progress stays in each learner's browser.
+Christmas, work in software, and travel in small-town Quebec. No accounts. Progress saves
+in the learner's browser and syncs to Neon Postgres under an anonymous learner id.
 
 ## Layout
 
@@ -15,7 +15,10 @@ Progress stays in each learner's browser.
 - `src/styles.css`: design tokens and base styles.
 - `docs/`: an okq bundle with ADRs, design, features and workflows. Start at
   `docs/index.md`.
-- `.source/workflows/`: CI for TanStack Source, in TypeScript.
+- `.github/workflows/`: GitHub Actions. `checks.yml` runs the gates on every pull
+  request.
+- `.source/workflows/`: CI for TanStack Source, in TypeScript. Dormant until Source
+  access arrives.
 
 ## Build
 
@@ -36,8 +39,9 @@ There is no unit test suite yet. Before every commit:
 
 ## Conventions
 
-- The forge will be TanStack Source, once beta access arrives. Use `src`, not `gh`. See
-  `docs/adrs/0003-tanstack-source-forge.md`.
+- GitHub hosts the repository and CI until TanStack Source access arrives, so use `gh`
+  until then. See `docs/adrs/0003-tanstack-source-forge.md` and
+  `docs/adrs/0005-github-hosts-the-repository-ci-and-deploy-until-tanstack-source-access-arrives.md`.
 - Reach for a TanStack library first, and add it in the change that first uses it. See
   `docs/adrs/0002-tanstack-start-and-ecosystem.md`.
 - Follow `docs/design/design-system.md` for colour, type and spacing. Use the tokens,
