@@ -65,7 +65,7 @@ async function pushMark(learnerId: string, key: string, known: boolean): Promise
 
 /**
  * Pulls the learner's marks from the server and keeps the union of both sides. Marks only
- * this browser has, such as ones made while offline, are pushed up.
+ * this browser has are pushed up.
  */
 async function syncWithServer(): Promise<void> {
   const { learnerId } = progressStore.state;

@@ -37,7 +37,7 @@ function validateSave(input: unknown): SaveMarkInput {
   return { learnerId, kind, itemId, known };
 }
 
-/** Null when DATABASE_URL is unset, as in local dev and CI. */
+/** Null when DATABASE_URL is unset. */
 function database(): Db | null {
   return env.DATABASE_URL ? createDb(env.DATABASE_URL) : null;
 }

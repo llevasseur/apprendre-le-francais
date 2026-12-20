@@ -23,7 +23,7 @@ export function isItemId(value: unknown): value is string {
   return typeof value === 'string' && ITEM_ID.test(value);
 }
 
-/** One string per mark, for a set of known items: `verb:etre`, `word:noel-sapin`. */
+/** One string per mark, for a set of known items. */
 export function markKey(kind: MarkKind, itemId: string): string {
   return `${kind}:${itemId}`;
 }
