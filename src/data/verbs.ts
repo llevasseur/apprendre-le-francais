@@ -281,7 +281,7 @@ export const verbs: readonly Verb[] = [
   },
   regularEr('travailler', {
     english: 'to work',
-    example: { fr: 'Je travaille en logiciel.', en: 'I work in software.' },
+    example: { fr: 'Je travaille en informatique.', en: 'I work in IT.' },
   }),
   {
     id: 'mettre',
