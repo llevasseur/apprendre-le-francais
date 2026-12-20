@@ -3,5 +3,10 @@
   "name": "apprendre-le-francais",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry"
+  "main": "@tanstack/react-start/server-entry",
+  // Serves the site on apprendre-le-francais.<subdomain>.workers.dev.
+  "workers_dev": true,
+  "observability": { "enabled": true }
+  // DATABASE_URL is a Worker secret, not a var: set it with `wrangler secret put DATABASE_URL`.
+  // Locally the Cloudflare Vite plugin reads it from .dev.vars (see .dev.vars.example).
 }
