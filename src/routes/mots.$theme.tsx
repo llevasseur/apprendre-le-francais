@@ -35,9 +35,9 @@ function Mots() {
         </p>
       </header>
       {words.groups.map((group) => (
-        <section key={group.id} className='words-group' aria-labelledby={`${theme}-${group.id}`}>
+        <section key={group.id} className='words-group' aria-labelledby={`${theme}-group-${group.id}`}>
           <div className='words-group-head'>
-            <h2 id={`${theme}-${group.id}`} lang='fr'>
+            <h2 id={`${theme}-group-${group.id}`} lang='fr'>
               {group.fr}
             </h2>
             <p className='words-group-en'>{group.en}</p>
