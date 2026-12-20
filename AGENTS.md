@@ -29,7 +29,7 @@ in the learner's browser and syncs to Neon Postgres under an anonymous learner i
 - `docs/`: an okq bundle with ADRs, design, features and workflows. Start at
   `docs/index.md`.
 - `.github/workflows/`: GitHub Actions. `checks.yml` runs the gates on every pull
-  request.
+  request. `deploy.yml` migrates Neon, then deploys the Worker, on every push to `main`.
 - `.source/workflows/`: CI for TanStack Source, in TypeScript. Dormant until Source
   access arrives.
 
@@ -42,7 +42,10 @@ in the learner's browser and syncs to Neon Postgres under an anonymous learner i
   `.dev.vars` and set `DATABASE_URL`.
 - `pnpm db:migrate` applies `drizzle/` to `DATABASE_URL`, from the environment or `.env`
   (see `.env.example`).
-- `pnpm run deploy` builds and deploys the Cloudflare Worker.
+- `pnpm run deploy` builds and deploys the Cloudflare Worker to
+  https://apprendre-le-francais.wishing-well.workers.dev. A push to `main` deploys too,
+  once the `CLOUDFLARE_API_TOKEN` repository secret exists. The Worker reads
+  `DATABASE_URL` from a Worker secret.
 
 ## Test
 
