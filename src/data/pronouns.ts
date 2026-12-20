@@ -1,5 +1,4 @@
-// Quebec usage is checked against Usito (usito.usherbrooke.ca). Where everyday speech differs
-// from the written norm, the note teaches the spoken form, per docs/adrs/0006.
+// Quebec usage is checked against Usito; notes teach the spoken form where it differs (ADR 0006).
 
 export type PronounRow = {
   /** Label shown in a conjugation table. */
@@ -19,7 +18,7 @@ export const pronounRows: readonly PronounRow[] = [
   { label: 'ils / elles', spoken: 'ils', english: 'they' },
 ];
 
-/** Stable ids for the nine pronoun cards; progress marks are keyed on these. */
+/** Stable ids for the nine pronoun cards. */
 export type PronounId = 'je' | 'tu' | 'il' | 'elle' | 'on' | 'nous' | 'vous' | 'ils' | 'elles';
 
 export type PronounCard = {
@@ -110,7 +109,7 @@ export type Word = {
   fr: string;
   en: string;
   example: { fr: string; en: string };
-  /** What the speak button reads when `fr` is not plain speech, as in "ne … pas". */
+  /** What the speak button reads when `fr` is not plain speech. */
   spoken?: string;
   note?: string;
 };

@@ -22,7 +22,7 @@
   color: var(--encre-2);
 }
 
-/* The Quebec point: on replaces nous. The one loud element on the page. */
+/* The Quebec point: on replaces nous. */
 .pronoms-on {
   display: grid;
   gap: var(--space-4);
