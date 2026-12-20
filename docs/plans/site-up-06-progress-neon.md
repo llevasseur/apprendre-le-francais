@@ -10,7 +10,7 @@ timestamp: 2026-12-20
 
 **Wayfinder:** `site-up`
 **Branch:** `task/site-up-06-progress-neon`
-**Status:** active
+**Status:** done · 2026-12-20
 
 ## Criteria
 

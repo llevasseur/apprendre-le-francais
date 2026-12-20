@@ -83,8 +83,7 @@ what you report back.
 
 | # | Task | Plan | Branch | Status | Note |
 |---|------|------|--------|--------|------|
-| 06 | progress-neon | [site-up-06-progress-neon](site-up-06-progress-neon.md) | `task/site-up-06-progress-neon` | in-progress | |
-| 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | todo | |
+| 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | in-progress | |
 | zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
 
 <!--
@@ -108,6 +107,13 @@ nothing else removes them, so without it they outlive the campaign permanently.
 ## Completed
 
 <!-- newest first; one entry appended per task completion -->
+
+### site-up-06 — Progress marks saved to Neon · 2026-12-20
+
+**Built:** A "je le sais" `KnownToggle` sits on verb cards, pronoun cards and words, with "n / total" counts. Marks live in a TanStack Store backed by `localStorage` and sync through the `loadProgress` and `saveMark` server functions to Neon. Those use Drizzle and `neon-http`, and the schema is the `learners` and `progress` tables. Without a database, the server functions return `offline`. The `/?learner=<id>` carry link is adopted and then removed from the URL, and the home page has a "Sur un autre appareil" section that states the bearer warning. Also done: one shared `SpeakButton` with the speak and mark styles in `src/styles.css`, and `check:words` inside `pnpm check`. PR #7, `b51acb5`.
+**Key files:** `src/db/schema.ts`, `drizzle/0000_learners_and_progress.sql`, `scripts/db-migrate.ts`, `src/server/progress.ts`, `src/lib/progress.ts`, `src/components/KnownToggle.tsx`, `.dev.vars.example`
+**Docs:** `README.md`, `AGENTS.md` and `docs/workflows/cicd.md` cover the db scripts and local `.dev.vars`.
+**Follow-ups / deviations:** A full round trip ran against a throwaway Neon project, which was then deleted. Marks only this browser holds are pushed up after the union merge. An unmark made offline is not retried, so a later merge can bring it back. The progress hooks wait for hydration, to avoid a mismatch on lazy routes.
 
 ### site-up-04 — Sweater-band verb cards · 2026-12-20
 
