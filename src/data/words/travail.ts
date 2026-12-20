@@ -3,9 +3,8 @@
  *
  * References: the OQLF Grand dictionnaire terminologique (GDT) and Banque de dépannage
  * linguistique (BDL), both at vitrinelinguistique.oqlf.gouv.qc.ca, for work and technical
- * terms such as ingénieur logiciel, apprentissage automatique, bogue, revue de code and
- * infonuagique. Usito (usito.usherbrooke.ca) for everyday words such as courriel, dîner and
- * le fun. Where Montreal offices say the English word, the note says so (ADR 0006).
+ * terms. Usito (usito.usherbrooke.ca) for everyday words. Where Montreal offices say the
+ * English word, the note says so (ADR 0006).
  */
 import type { ThemeWords } from './types.ts';
 

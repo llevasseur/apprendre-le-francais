@@ -2,8 +2,7 @@
  * Travel in a small Quebec town.
  *
  * References: Usito (usito.usherbrooke.ca) for every word here, since none is a technical
- * term: gîte, déjeuner, dîner, souper, magasiner, dépanneur, casse-croûte, traversier and the
- * rest. Where everyday speech differs from Usito, the entry teaches the spoken form and its
+ * term. Where everyday speech differs from Usito, the entry teaches the spoken form and its
  * note says so (ADR 0006).
  */
 import type { ThemeWords } from './types.ts';
