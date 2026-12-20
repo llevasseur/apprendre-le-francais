@@ -17,7 +17,7 @@ function Mots() {
   return (
     <section className='stub'>
       <h1 lang='fr'>{section.fr}</h1>
-      <p>Words and phrases for {section.en.toLowerCase()} are coming here next.</p>
+      <p>Words and phrases for this theme ({section.en}) are coming here next.</p>
     </section>
   );
 }
