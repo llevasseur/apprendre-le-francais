@@ -83,9 +83,7 @@ what you report back.
 
 | # | Task | Plan | Branch | Status | Note |
 |---|------|------|--------|--------|------|
-| 03 | pronouns-page | [site-up-03-pronouns-page](site-up-03-pronouns-page.md) | `task/site-up-03-pronouns-page` | in-progress | |
 | 04 | verb-cards | [site-up-04-verb-cards](site-up-04-verb-cards.md) | `task/site-up-04-verb-cards` | in-progress | |
-| 05 | vocabulary | [site-up-05-vocabulary](site-up-05-vocabulary.md) | `task/site-up-05-vocabulary` | in-progress | |
 | 06 | progress-neon | [site-up-06-progress-neon](site-up-06-progress-neon.md) | `task/site-up-06-progress-neon` | todo | |
 | 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | todo | |
 | zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
@@ -111,6 +109,20 @@ nothing else removes them, so without it they outlive the campaign permanently.
 ## Completed
 
 <!-- newest first; one entry appended per task completion -->
+
+### site-up-05 — Vocabulary themes · 2026-12-20
+
+**Built:** Three themes of word data, with stable theme-prefixed ids, notes and feminine forms: noel 38, travail 35 and voyage 38 words. Each theme page groups its words and has speak buttons. The ADR 0006 notice at the foot links to GitHub issues. `scripts/check-word-ids.ts` rejects a repeated id or one without its theme prefix. PR #5, `d189412`.
+**Key files:** `src/data/words/*.ts`, `src/routes/mots.$theme.tsx`, `src/components/WordCard.tsx`, `src/components/WordSpeakButton.tsx`, `src/styles/words.css`, `scripts/check-word-ids.ts`
+**Docs:** none. The references are named in each data file's header, per ADR 0006.
+**Follow-ups / deviations:** Examples use spoken Quebec forms (pis, astheure, a dropped ne), and a line on the page says so. `WordSpeakButton` duplicates ticket 03's `SpeakButton`. The id check runs from no package script, so CI skips it. A native speaker should check "depuis à matin", "fromage en crottes", "pis la santé" and the note on the Saguenay–Lac-Saint-Jean tourtière.
+
+### site-up-03 — Pronouns page · 2026-12-20
+
+**Built:** The `/pronoms` page has nine pronoun cards (ids `pronom-je` to `pronom-elles`, typed as `PronounId`), the on-replaces-nous point, a tu-or-vous intro, and the pointing, question and glue words. Every French string has a hydration-safe speak button, the generic `src/components/SpeakButton.tsx`. PR #4, `543c8d4`.
+**Key files:** `src/routes/pronoms.tsx`, `src/data/pronouns.ts`, `src/components/SpeakButton.tsx`, `src/styles/pronouns.css`
+**Docs:** none
+**Follow-ups / deviations:** "Où est la toilette?" stays, because Usito and the BDL accept the singular. The examples teach spoken forms ("Je veux pas ça."), with notes giving the written form. The `.speak-button` styles live in `pronouns.css`, so a shared home for them is a follow-up.
 
 ### site-up-01 — App shell and section routes · 2026-12-20
 

@@ -77,6 +77,16 @@ reads env) with a placeholder `DATABASE_URL` only.
    - Add `src/db`, `src/server` and `drizzle/` to `AGENTS.md` Layout, and remove its
      "no database" wording if any is left.
    - Do not touch `.github/` or `CHANGELOG.md`.
+8. **Carried in from wave 2**, because this ticket touches all three pages anyway:
+   - Replace `src/components/WordSpeakButton.tsx` and any speak control in the verb
+     components with the generic `src/components/SpeakButton.tsx`, and keep one label
+     style: `Écouter « … »`.
+   - Move the `.speak-button` styles from `src/styles/pronouns.css` into
+     `src/styles.css`, so every page shares them.
+   - Add the `KnownToggle` styles the same way.
+   - Add a `check:words` script for `scripts/check-word-ids.ts` to `package.json`.
+   - Run that script from `pnpm check` or as its own step in
+     `.github/workflows/checks.yml`.
 
 ## Verify
 
