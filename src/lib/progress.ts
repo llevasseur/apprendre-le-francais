@@ -1,10 +1,12 @@
+import { useHydrated } from '@tanstack/react-router';
 import { Store, useSelector } from '@tanstack/react-store';
 import { loadProgress, saveMark } from '../server/progress.ts';
 import { isLearnerId, type MarkKind, markKey, parseMarkKey } from './marks.ts';
 
 // Progress marks (ADR 0004). A mark applies here at once and is written to localStorage,
-// then synced to Neon in the background. The server and the first client render both see
-// an empty store; the stored marks arrive in an effect, so hydration always matches.
+// then synced to Neon in the background. The stored marks arrive in an effect. A lazy route
+// can hydrate after that effect has run, so every hook below returns the empty, server-side
+// answer until its own component has hydrated.
 
 type ProgressState = {
   /** False until localStorage has been read. */
@@ -114,14 +116,23 @@ export function toggleMark(kind: MarkKind, itemId: string): void {
 }
 
 export function useKnown(kind: MarkKind, itemId: string): boolean {
-  return useSelector(progressStore, (state) => state.known.has(markKey(kind, itemId)));
+  const hydrated = useHydrated();
+  const known = useSelector(progressStore, (state) => state.known.has(markKey(kind, itemId)));
+  return hydrated && known;
 }
 
 /** How many of `itemIds` the learner has marked. */
 export function useKnownCount(kind: MarkKind, itemIds: readonly string[]): number {
-  return useSelector(progressStore, (state) => itemIds.filter((id) => state.known.has(markKey(kind, id))).length);
+  const hydrated = useHydrated();
+  const count = useSelector(
+    progressStore,
+    (state) => itemIds.filter((id) => state.known.has(markKey(kind, id))).length,
+  );
+  return hydrated ? count : 0;
 }
 
 export function useLearnerId(): string | null {
-  return useSelector(progressStore, (state) => state.learnerId);
+  const hydrated = useHydrated();
+  const learnerId = useSelector(progressStore, (state) => state.learnerId);
+  return hydrated ? learnerId : null;
 }
