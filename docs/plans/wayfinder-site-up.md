@@ -83,7 +83,6 @@ what you report back.
 
 | # | Task | Plan | Branch | Status | Note |
 |---|------|------|--------|--------|------|
-| zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
 
 <!--
 Status is exactly one of these six:
@@ -106,6 +105,13 @@ nothing else removes them, so without it they outlive the campaign permanently.
 ## Completed
 
 <!-- newest first; one entry appended per task completion -->
+
+### site-up-zz — Retire done plans · 2026-12-20
+
+**Built:** Deleted the eight `docs/plans/site-up-*.md` plans and regenerated the okq index. PR #9, `c4cac32`.
+**Key files:** `docs/plans/index.md`
+**Docs:** none
+**Follow-ups / deviations:** none. This completion had no plan left to mark done, so that step was skipped.
 
 ### site-up-07 — Cloudflare Worker deploy and Neon provisioning · 2026-12-20
 
