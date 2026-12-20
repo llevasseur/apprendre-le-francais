@@ -1,3 +1,4 @@
+// Dormant until TanStack Source access arrives (ADR 0005); bring it up to date at switch-back.
 import { defineWorkflow, pullRequest, push, setup } from '@tanstack-source/ci';
 
 // The same gates a contributor runs before a commit. See docs/workflows/cicd.md.
