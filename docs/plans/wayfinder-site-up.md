@@ -83,11 +83,9 @@ what you report back.
 
 | # | Task | Plan | Branch | Status | Note |
 |---|------|------|--------|--------|------|
-| 01 | app-shell | [site-up-01-app-shell](site-up-01-app-shell.md) | `task/site-up-01-app-shell` | todo | |
-| 02 | ci-and-forge | [site-up-02-ci-and-forge](site-up-02-ci-and-forge.md) | `task/site-up-02-ci-and-forge` | todo | |
-| 03 | pronouns-page | [site-up-03-pronouns-page](site-up-03-pronouns-page.md) | `task/site-up-03-pronouns-page` | todo | |
-| 04 | verb-cards | [site-up-04-verb-cards](site-up-04-verb-cards.md) | `task/site-up-04-verb-cards` | todo | |
-| 05 | vocabulary | [site-up-05-vocabulary](site-up-05-vocabulary.md) | `task/site-up-05-vocabulary` | todo | |
+| 03 | pronouns-page | [site-up-03-pronouns-page](site-up-03-pronouns-page.md) | `task/site-up-03-pronouns-page` | in-progress | |
+| 04 | verb-cards | [site-up-04-verb-cards](site-up-04-verb-cards.md) | `task/site-up-04-verb-cards` | in-progress | |
+| 05 | vocabulary | [site-up-05-vocabulary](site-up-05-vocabulary.md) | `task/site-up-05-vocabulary` | in-progress | |
 | 06 | progress-neon | [site-up-06-progress-neon](site-up-06-progress-neon.md) | `task/site-up-06-progress-neon` | todo | |
 | 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | todo | |
 | zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
@@ -113,3 +111,17 @@ nothing else removes them, so without it they outlive the campaign permanently.
 ## Completed
 
 <!-- newest first; one entry appended per task completion -->
+
+### site-up-01 — App shell and section routes · 2026-12-20
+
+**Built:** Top bar with the lowercase wordmark. Five section tabs sit in a fixed bottom bar under 600px and move into the top bar from 600px. The home page has one card per section. Stub routes are `/pronoms`, `/verbes` and `/mots/$theme`, which accepts only `noel`, `travail` and `voyage` and shows not-found for anything else. Not-found and error pages keep the shell. PR #3, `b142469`.
+**Key files:** `src/routes/__root.tsx`, `src/routes/index.tsx`, `src/routes/pronoms.tsx`, `src/routes/verbes.tsx`, `src/routes/mots.$theme.tsx`, `src/lib/sections.ts`, `src/styles.css`
+**Docs:** `docs/design/design-system.md`, with the new layout tokens and the Stylesheets rule (`src/styles/<area>.css`)
+**Follow-ups / deviations:** Each section has a short `tab` label, because "Moi et le travail" does not fit a phone tab. `/favicon.ico` returns 404. The `theme-color` meta tag keeps a raw hex value, because it cannot read a CSS variable.
+
+### site-up-02 — GitHub Actions checks and forge docs · 2026-12-20
+
+**Built:** `.github/workflows/checks.yml` runs Biome, okq `docs:check`, route generation, typecheck and build on every PR. Action SHAs are pinned, as in colour-and-beauty. `.source/workflows/pr.ts` is marked dormant, and `.claude/worktrees/` is gitignored. PR #2, `82d92ee`.
+**Key files:** `.github/workflows/checks.yml`, `.source/workflows/pr.ts`, `.gitignore`
+**Docs:** `AGENTS.md` (use `gh` until Source arrives), `README.md`, `docs/workflows/cicd.md`
+**Follow-ups / deviations:** `docs:check` runs in CI on a sha256-pinned okq v0.5.0 Linux binary. Bump the version and the checksum together.
