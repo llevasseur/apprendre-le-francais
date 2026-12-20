@@ -32,7 +32,10 @@ in the learner's browser and syncs to Neon Postgres under an anonymous learner i
 - `docs/`: an okq bundle with ADRs, design, features and workflows. Start at
   `docs/index.md`.
 - `.github/workflows/`: GitHub Actions. `checks.yml` runs the gates on every pull
-  request. `deploy.yml` migrates Neon, then deploys the Worker, on every push to `main`.
+  request. `deploy.yml` runs on every push to `main`, merged pull requests included. It
+  checks the `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `DATABASE_URL`
+  repository secrets, runs `pnpm db:migrate`, then `wrangler deploy`, so keep migrations
+  additive.
 - `.source/workflows/`: CI for TanStack Source, in TypeScript. Dormant until Source
   access arrives.
 
@@ -46,9 +49,10 @@ in the learner's browser and syncs to Neon Postgres under an anonymous learner i
 - `pnpm db:migrate` applies `drizzle/` to `DATABASE_URL`, from the environment or `.env`
   (see `.env.example`).
 - `pnpm run deploy` builds and deploys the Cloudflare Worker to
-  https://apprendre-le-francais.wishing-well.workers.dev. A push to `main` deploys too,
-  once the `CLOUDFLARE_API_TOKEN` repository secret exists. The Worker reads
-  `DATABASE_URL` from a Worker secret.
+  https://apprendre-le-francais.wishing-well.workers.dev. A merge to `main` deploys too,
+  once the owner sets the `CLOUDFLARE_API_TOKEN` repository secret. Until then the
+  deploy workflow stops at its secrets check (README > Deploy from GitHub). The Worker
+  reads `DATABASE_URL` from a Worker secret.
 
 ## Test
 

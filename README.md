@@ -77,8 +77,10 @@ To deploy by hand:
    pnpm exec wrangler secret put DATABASE_URL
    ```
 
-4. Build and deploy. Use `pnpm run deploy`: a bare `pnpm deploy` is pnpm's own command
-   and does not run this script.
+4. Build and deploy. Once the repository secrets below are set, a merge to `main`
+   does this for you (see [Deploy from GitHub](#deploy-from-github)). Use
+   `pnpm run deploy`: a bare `pnpm deploy` is pnpm's own command and does not run this
+   script.
 
    ```sh
    pnpm run deploy
