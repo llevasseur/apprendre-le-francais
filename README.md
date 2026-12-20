@@ -4,8 +4,9 @@ Quebec French for friends, verbs first. Short lessons on the pronouns, conjugati
 tables you can flip through, and the words for a family Christmas, a job in software
 and a trip to a small Quebec town.
 
-Status: the repository is on GitHub, and GitHub Actions checks every pull request. The
-lessons are in, and "je le sais" marks sync to Neon Postgres. The deploy is next.
+Live at https://apprendre-le-francais.wishing-well.workers.dev. The repository is on
+GitHub, and GitHub Actions checks every pull request. "Je le sais" marks sync to Neon
+Postgres.
 
 ## Run it
 
@@ -52,5 +53,65 @@ browser. To sync them to Neon locally, copy `.dev.vars.example` to `.dev.vars`, 
 - Biome for lint and format.
 - Docs in `docs/`, an [okq](https://github.com/mikevalstar/okq) bundle. Start with
   [the index](docs/index.md) and [the design system](docs/design/design-system.md).
+
+## Deploy
+
+One Cloudflare Worker, `apprendre-le-francais`, serves the site at
+https://apprendre-le-francais.wishing-well.workers.dev. It reaches Postgres in the Neon
+project `apprendre-le-francais` (aws-us-east-2) over HTTP, so it needs no container.
+
+To deploy by hand:
+
+1. Log in to Cloudflare if you have not: `pnpm exec wrangler login`.
+2. Apply the migrations to the Neon database:
+
+   ```sh
+   DATABASE_URL=<connection string> pnpm db:migrate
+   ```
+
+3. Store the pooled connection string as a Worker secret. Without it the site still
+   works and keeps marks in the browser only.
+
+   ```sh
+   pnpm exec wrangler secret put DATABASE_URL
+   ```
+
+4. Build and deploy. Use `pnpm run deploy`: a bare `pnpm deploy` is pnpm's own command
+   and does not run this script.
+
+   ```sh
+   pnpm run deploy
+   ```
+
+### Deploy from GitHub
+
+Every push to `main`, merged pull requests included, runs `.github/workflows/deploy.yml`.
+It runs `pnpm generate` and `pnpm build`, checks the secrets, applies pending migrations
+with `pnpm db:migrate`, then runs `wrangler deploy`. To redeploy without a push, run the
+workflow from the Actions tab.
+
+The deploy needs three repository secrets:
+
+```sh
+gh secret set CLOUDFLARE_API_TOKEN
+gh secret set CLOUDFLARE_ACCOUNT_ID
+gh secret set DATABASE_URL
+```
+
+`CLOUDFLARE_ACCOUNT_ID` and `DATABASE_URL` are set. `CLOUDFLARE_API_TOKEN` is the one
+manual step left: until it exists, every run stops at the secrets check and the live
+Worker keeps serving the last deploy. Create it under **My Profile > API Tokens > Create
+Custom Token** with these account permissions, scoped to the account that owns the
+Worker:
+
+- **Workers Scripts: Edit** deploys the Worker and its assets.
+- **Account Settings: Read** lets wrangler read the account.
+
+`DATABASE_URL` is the same connection string as the Worker secret. The workflow uses it
+only for the migrate step, and the Worker keeps reading its own secret. Migrations run
+before the deploy, so if one fails the old code stays live. The old code also serves
+traffic while a migration runs, so keep migrations additive. Add tables and columns in
+one pull request, and drop or rename them in a later one once no deployed code reads
+them.
 
 Contributors and coding agents should read [AGENTS.md](AGENTS.md) first.

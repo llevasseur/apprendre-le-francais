@@ -1,7 +1,7 @@
 ---
 type: workflow
 title: CI/CD
-description: The checks every change passes, how to run them locally, and how GitHub Actions runs them on each pull request.
+description: The checks every change passes, how GitHub Actions runs them on each pull request, and how a push to main migrates Neon and deploys the Worker.
 tags: [ci, process]
 timestamp: 2026-12-20
 ---
@@ -63,4 +63,30 @@ switch-back.
 
 ## Deploy
 
-`pnpm run deploy` builds and runs `wrangler deploy`. Nothing deploys automatically yet.
+One Cloudflare Worker, `apprendre-le-francais`, serves the site at
+https://apprendre-le-francais.wishing-well.workers.dev, with observability on. It reads
+`DATABASE_URL` from a Worker secret and reaches the Neon project
+`apprendre-le-francais` (aws-us-east-2) over HTTP.
+
+`.github/workflows/deploy.yml` runs on every push to `main` and on `workflow_dispatch`.
+It is in the `production-deploy` concurrency group, so one deploy runs at a time and
+none is cancelled halfway. The job:
+
+1. Installs with `pnpm install --frozen-lockfile` on Node 24.
+2. Runs `pnpm generate` and `pnpm build`.
+3. Checks that `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `DATABASE_URL` are
+   set, with an `::error::` naming each missing one.
+4. Runs `pnpm db:migrate` against `secrets.DATABASE_URL`. The Worker keeps its own copy
+   of the secret, and this one is for the migration only.
+5. Runs `wrangler deploy --message "main at <sha7>"`.
+
+A failed step stops the job, and the live Worker keeps serving the last deploy. Keep
+migrations additive, because the old code serves traffic while a migration runs.
+
+`CLOUDFLARE_API_TOKEN` is not set yet. A human creates it, with Workers Scripts: Edit
+and Account Settings: Read, and until then every run stops at the secrets check. See
+the README's Deploy section for the steps.
+
+To deploy by hand, run `pnpm run deploy`. It builds and runs `wrangler deploy`. A bare
+`pnpm deploy` is pnpm's own command and does not run the script. Set the Worker secret
+once with `pnpm exec wrangler secret put DATABASE_URL`.
