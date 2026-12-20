@@ -108,10 +108,7 @@ a {
   cursor: pointer;
 }
 
-/*
- * Shell: the top bar, the section tabs and the page. Each later area keeps its own
- * stylesheet at src/styles/<area>.css; see "Stylesheets" in the design doc.
- */
+/* Shell: the top bar, the section tabs and the page */
 .topbar {
   background: var(--bleu);
   color: var(--glace);
@@ -318,7 +315,7 @@ a {
   gap: var(--space-4);
 }
 
-/* Motion only answers an action: a hover or press, never on load. */
+/* Transitions on hover and press */
 @media (prefers-reduced-motion: no-preference) {
   .tab,
   .section-card {
