@@ -1,5 +1,13 @@
-import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router';
+import {
+  createRootRoute,
+  type ErrorComponentProps,
+  HeadContent,
+  Link,
+  Scripts,
+  useRouter,
+} from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { sections } from '../lib/sections.ts';
 import appCss from '../styles.css?url';
 
 const FONTS_URL =
@@ -22,8 +30,11 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
+  errorComponent: RouteError,
 });
 
+// The chrome lives in the shell so the not-found and error views keep the top bar and tabs.
 function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang='en'>
@@ -31,9 +42,60 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <header className='topbar'>
+          <div className='topbar-inner'>
+            <Link to='/' className='wordmark' lang='fr'>
+              <span className='wordmark-lys' aria-hidden='true'>
+                ⚜
+              </span>
+              apprendre le français
+            </Link>
+            <nav className='tabs' aria-label='Sections'>
+              <ul>
+                {sections.map((section) => (
+                  <li key={section.id}>
+                    <Link to={section.path} className='tab' lang='fr'>
+                      {section.tab}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </header>
+        <main className='page'>{children}</main>
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function NotFound() {
+  return (
+    <section className='notice'>
+      <h1 lang='fr'>introuvable</h1>
+      <p>There is no page at this address.</p>
+      <p>
+        <Link to='/'>Back to the start</Link>
+      </p>
+    </section>
+  );
+}
+
+function RouteError({ error }: ErrorComponentProps) {
+  const router = useRouter();
+  const message = error instanceof Error ? error.message : '';
+  return (
+    <section className='notice' role='alert'>
+      <h1 lang='fr'>oups</h1>
+      <p>Something went wrong loading this page.</p>
+      {message ? <p className='notice-detail'>{message}</p> : null}
+      <p className='notice-actions'>
+        <button type='button' className='button' onClick={() => router.invalidate()}>
+          Try again
+        </button>
+        <Link to='/'>Back to the start</Link>
+      </p>
+    </section>
   );
 }

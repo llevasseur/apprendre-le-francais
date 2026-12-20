@@ -56,6 +56,20 @@ Verb names are lowercase. Do not set labels in capitals.
 | 600 to 960px | Verb list beside the card, tabs in the top bar     |
 | Over 960px   | Verb list, card, then all five tenses side by side |
 
+The top bar is `--bleu`, at least `--bar-height` (56px) tall, and carries the wordmark.
+Under 600px the section tabs sit in a fixed `--nuit` bar at the bottom, each
+`--tab-height` (48px) tall, padded by the safe-area inset. The page leaves room below
+for that bar. From 600px the tabs move into the top bar. Hover transitions take
+`--motion-quick` (120ms).
+
+### Stylesheets
+
+`src/styles.css` holds the tokens, the base styles and the shell: the top bar, the tabs
+and the page. Each later area keeps its own stylesheet at `src/styles/<area>.css`. Its
+route imports the file with the `?url` suffix, as `__root.tsx` imports `styles.css`, and
+lists it in `head().links`. An area stylesheet uses the tokens and never redefines them. A
+new token goes into `src/styles.css` and this document in the same commit.
+
 ## The verb card
 
 Open. Two treatments are drawn and the owner has not chosen yet:
