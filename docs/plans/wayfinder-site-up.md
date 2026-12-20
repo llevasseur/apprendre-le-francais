@@ -83,8 +83,7 @@ what you report back.
 
 | # | Task | Plan | Branch | Status | Note |
 |---|------|------|--------|--------|------|
-| 04 | verb-cards | [site-up-04-verb-cards](site-up-04-verb-cards.md) | `task/site-up-04-verb-cards` | in-progress | |
-| 06 | progress-neon | [site-up-06-progress-neon](site-up-06-progress-neon.md) | `task/site-up-06-progress-neon` | todo | |
+| 06 | progress-neon | [site-up-06-progress-neon](site-up-06-progress-neon.md) | `task/site-up-06-progress-neon` | in-progress | |
 | 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | todo | |
 | zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
 
@@ -109,6 +108,13 @@ nothing else removes them, so without it they outlive the campaign permanently.
 ## Completed
 
 <!-- newest first; one entry appended per task completion -->
+
+### site-up-04 — Sweater-band verb cards · 2026-12-20
+
+**Built:** The `/verbes` page shows the sweater-band `VerbCard`: a red header and a white-piped blue band with the lowercase infinitive and "n / 29". Below the band come tense chips, the conjugation table with a blue rule between singular and plural, and the example. Verbs are ordered action first, then helper, then core. The `verb`, `tense` and `pronoun` search params are typed, and bad values fall back to defaults and are cleaned from the URL. A learner flips with buttons, swipe, ←/→ and keys 1–5 (`@tanstack/react-hotkeys`). A pronoun row can be followed across verbs. The layout follows the three widths in the design doc. PR #6, `5898d87`.
+**Key files:** `src/routes/verbes.tsx`, `src/components/VerbCard.tsx`, `src/components/VerbList.tsx`, `src/components/TenseTables.tsx`, `src/lib/verb-order.ts`, `src/lib/verb-search.ts`, `src/lib/verb-swipe.ts`, `src/styles/verbs.css`, `scripts/print-verb-forms.ts`
+**Docs:** `docs/design/design-system.md`: the verb-card section is closed in favour of the sweater band, and the flag-cross specimen is kept as a record.
+**Follow-ups / deviations:** All 870 forms were checked against standard tables, and none changed. travailler's example became "Je travaille en informatique." Flipping uses `replace` navigation, so Back leaves the page. `VerbCard` takes a `mark` prop as the slot for 06. `pnpm verbs:print` is not documented in `AGENTS.md` or `README.md`.
 
 ### site-up-05 — Vocabulary themes · 2026-12-20
 

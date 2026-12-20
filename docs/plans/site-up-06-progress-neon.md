@@ -87,6 +87,10 @@ reads env) with a placeholder `DATABASE_URL` only.
    - Add a `check:words` script for `scripts/check-word-ids.ts` to `package.json`.
    - Run that script from `pnpm check` or as its own step in
      `.github/workflows/checks.yml`.
+   - Document `pnpm verbs:print` and `pnpm check:words` in the `README.md` command
+     table.
+   - List `src/components/`, `src/styles/` and `scripts/` in the `AGENTS.md` Layout
+     section.
 
 ## Verify
 
