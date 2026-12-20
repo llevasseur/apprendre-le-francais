@@ -12,7 +12,9 @@ for (const [index, verb] of verbs.entries()) {
     `\n${index + 1}/${verbs.length}  ${verb.infinitive}  (${verb.english}; ${verb.group}, ${verb.auxiliary})`,
   );
   for (const tense of tenses) {
-    const phrases = verbRows(verb, tense.id).map((row) => row.phrase);
+    const phrases = verbRows(verb, tense.id)
+      .filter((row) => row.used)
+      .map((row) => row.phrase);
     console.log(`  ${tense.name.padEnd(width)}  ${phrases.join(' · ')}`);
   }
   console.log(`  ${'Example'.padEnd(width)}  ${verb.example.fr} (${verb.example.en})`);

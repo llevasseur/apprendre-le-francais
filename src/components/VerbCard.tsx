@@ -59,6 +59,11 @@ export function VerbCard({
           </div>
         </div>
         <p className='verb-card-gloss'>{verb.english}</p>
+        {verb.note ? (
+          <p className='verb-card-note' lang='fr'>
+            {verb.note}
+          </p>
+        ) : null}
       </header>
 
       <TenseChips tense={tense} onTense={onTense} />
@@ -84,10 +89,10 @@ export function VerbCard({
                       {row.label}
                     </button>
                   </th>
-                  <td lang='fr'>{row.form}</td>
+                  <td lang='fr'>{row.used ? row.form : <NoForm verb={verb.infinitive} />}</td>
                   {canSpeak ? (
                     <td className='verb-card-say'>
-                      <SpeakButton text={plain(row.phrase)} variant='quiet' />
+                      {row.used ? <SpeakButton text={plain(row.phrase)} variant='quiet' /> : null}
                     </td>
                   ) : null}
                 </tr>
@@ -107,6 +112,18 @@ export function VerbCard({
         {canSpeak ? <SpeakButton text={plain(verb.example.fr)} variant='quiet' /> : null}
       </footer>
     </article>
+  );
+}
+
+/** Stands in for a row an impersonal verb never uses: a dash to the eye, words to a screen reader. */
+export function NoForm({ verb }: { verb: string }) {
+  return (
+    <span className='verb-no-form'>
+      <span aria-hidden='true'>—</span>
+      <span className='verb-sr-only' lang='en'>
+        {verb} has no form here
+      </span>
+    </span>
   );
 }
 

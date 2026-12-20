@@ -1,6 +1,7 @@
 import { useHotkeys } from '@tanstack/react-hotkeys';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { HelperMap } from '../components/HelperMap.tsx';
 import { KnownCount, KnownToggle } from '../components/KnownToggle.tsx';
 import { TenseTables } from '../components/TenseTables.tsx';
 import { VerbCard } from '../components/VerbCard.tsx';
@@ -115,6 +116,8 @@ function Verbes() {
       </div>
 
       <TenseTables verb={verb} pronoun={search.pronoun} />
+
+      <HelperMap />
     </div>
   );
 }

@@ -79,20 +79,29 @@ The card on `/verbes` is the one loud element. Everything around it stays quiet.
 
 - **Header.** A `--rouge` field holds a `--bleu` band piped in `--glace` above and below.
   The band carries the lowercase infinitive in Big Shoulders 900 at `--step-4`, the
-  position ("3 / 29"), and a slot at its end for a per-verb mark keyed by the verb `id`.
-  The English gloss sits under the band in italics.
+  position ("3 / 32"), and a slot at its end for a per-verb mark keyed by the verb `id`.
+  The English gloss sits under the band in italics, and a verb's usage `note`, if it has
+  one, under that.
 - **Tense chips.** Five tabs, at least 40px tall, with `aria-selected` on the current
   one. Arrow keys move between them.
 - **Table.** One row per pronoun, built from `conjugate()` and `withPronoun()`. Pronoun
   labels are `--bleu` toggle buttons that follow a pronoun from verb to verb. A 5px
   `--bleu` rule splits singular from plural. Each row has a speak button when the
-  browser can speak.
+  browser can speak. An impersonal verb such as falloir fills only the il row. Its other
+  rows keep their pronoun but show an `--encre-2` dash with no speak button, so the
+  table stays the same shape and a followed pronoun still has a row.
 - **Foot.** The example sentence, its English, and a speak button.
 
 Under 600px the card stands alone under a previous, picker, next row. From 600px the
 verb list sits beside it. Over 960px all five tenses of the current verb follow as
 compact tables. Styles live in `src/styles/verbs.css`. `pnpm verbs:print` prints every
 generated form for review.
+
+Under the card, a quiet map lists each English helper verb (be, have, do, will, would,
+shall, should, can, could, may, might, must, ought to, need, dare, used to). Each one
+links to the French card or tense that does its job. A helper that is really a tense,
+such as would or used to, links to that tense and keeps the current verb. The items are
+`--glace` with a `--bleu` left rule and `--bleu` outlined links at least 40px tall.
 
 The flag-cross specimen, `docs/design/specimens/flag-cross.html`, is kept only as a
 record of the treatment that lost. Nothing builds from it.

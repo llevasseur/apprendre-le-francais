@@ -22,7 +22,8 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "head"
-    "main";
+    "main"
+    "helpers";
   align-items: start;
 }
 
@@ -162,6 +163,11 @@
   font-style: italic;
 }
 
+.verb-card-note {
+  padding: var(--space-2) var(--space-5) 0;
+  font-size: var(--step-0);
+}
+
 .verb-card-tenses {
   display: flex;
   flex-wrap: wrap;
@@ -246,6 +252,10 @@
   text-underline-offset: 4px;
 }
 
+.verb-no-form {
+  color: var(--encre-2);
+}
+
 .verb-card-table td.verb-card-say {
   width: 1%;
   padding-inline-end: var(--space-3);
@@ -272,7 +282,8 @@
 
 @media (hover: hover) {
   .verbes-flip-link:hover,
-  .verb-list-link:hover {
+  .verb-list-link:hover,
+  .helper-map-link:hover {
     background: var(--glace);
   }
 
@@ -368,12 +379,92 @@
   background: var(--patinoire);
 }
 
+/* English helper verbs mapped to a French card or tense, under the card. */
+.helper-map {
+  grid-area: helpers;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.helper-map-title {
+  font-size: var(--step-2);
+  font-weight: 800;
+}
+
+.helper-map-hint {
+  color: var(--encre-2);
+  font-size: var(--step--1);
+}
+
+.helper-map-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+}
+
+.helper-map-item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--glace);
+  border: 1px solid var(--ligne);
+  border-left: 4px solid var(--bleu);
+  border-radius: var(--radius);
+}
+
+.helper-map-english {
+  color: var(--nuit);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+}
+
+.helper-map-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.helper-map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--bleu);
+  border-radius: var(--radius);
+  color: var(--bleu);
+  font-size: var(--step-0);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.helper-map-note {
+  color: var(--encre-2);
+  font-size: var(--step--1);
+}
+
+.helper-map-example {
+  font-size: var(--step-0);
+}
+
+.helper-map-en {
+  color: var(--encre-2);
+  font-style: italic;
+}
+
 @media (min-width: 600px) {
   .verbes {
     grid-template-columns: 11rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "head head"
-      "list main";
+      "list main"
+      "list helpers";
   }
 
   .verb-list {
@@ -414,7 +505,8 @@
     grid-template-columns: 10rem minmax(0, 30rem) minmax(0, 1fr);
     grid-template-areas:
       "head head head"
-      "list main tables";
+      "list main tables"
+      "list helpers helpers";
   }
 
   .verbes-keys {
@@ -430,7 +522,8 @@
   .verbes-flip-link,
   .verb-list-link,
   .verb-card-chip,
-  .verb-card-pronoun {
+  .verb-card-pronoun,
+  .helper-map-link {
     transition: background-color var(--motion-quick) ease-out;
   }
 }

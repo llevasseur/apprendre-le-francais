@@ -14,7 +14,18 @@ export type Verb = {
   /** Stem shared by the futur simple and the conditionnel. */
   futureStem: string;
   example: { fr: string; en: string };
+  /** Words after the verb in every tense, as "besoin de" in avoir besoin de. The infinitive already ends with them. */
+  tail?: string;
+  /** Used only with impersonal il, as in il faut. Only the il row has forms; the other five show none. */
+  impersonal?: true;
+  /** A usage line shown on the card under the gloss. */
+  note?: string;
 };
+
+/** The present forms of an impersonal verb: the il row alone. */
+function ilOnly(form: string): Forms {
+  return ['', '', form, '', '', ''];
+}
 
 type Extra = Pick<Verb, 'english' | 'example'> & Partial<Pick<Verb, 'auxiliary' | 'group'>>;
 
@@ -118,6 +129,39 @@ export const verbs: readonly Verb[] = [
     futureStem: 'devr',
     example: { fr: 'Je dois partir.', en: 'I have to leave.' },
   },
+  {
+    id: 'falloir',
+    infinitive: 'falloir',
+    english: 'must, to have to (il faut)',
+    group: 'helper',
+    impersonal: true,
+    present: ilOnly('faut'),
+    participle: 'fallu',
+    auxiliary: 'avoir',
+    imparfait: 'fall',
+    futureStem: 'faudr',
+    example: { fr: "Il faut que j'y aille.", en: 'I have to go.' },
+    note: 'Only with il: il faut, never je faut. Casual Quebec speech drops the il: « Faut y aller. »',
+  },
+  {
+    id: 'avoir-besoin-de',
+    infinitive: 'avoir besoin de',
+    english: 'to need',
+    group: 'helper',
+    present: ['ai', 'as', 'a', 'avons', 'avez', 'ont'],
+    participle: 'eu',
+    auxiliary: 'avoir',
+    imparfait: 'av',
+    futureStem: 'aur',
+    tail: 'besoin de',
+    example: { fr: "J'ai besoin d'aide.", en: 'I need help.' },
+    note: "Only avoir changes; besoin de stays put. Casual Quebec speech also says « j'ai de besoin ».",
+  },
+  regularEr('oser', {
+    english: 'to dare',
+    group: 'helper',
+    example: { fr: "Je n'ose pas lui demander.", en: "I don't dare ask." },
+  }),
   {
     id: 'savoir',
     infinitive: 'savoir',

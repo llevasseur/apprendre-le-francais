@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- Added falloir, avoir besoin de and oser to the helper verb cards, for 32 verbs. Falloir shows only its il row: il faut.
+- Added a map under the verb card from each English helper verb to its French. Would, will and used to link to their tense, and should, could and might link to devoir or pouvoir in the conditionnel.
 - The site is live at https://apprendre-le-francais.wishing-well.workers.dev.
 - Added the pronouns page: nine pronouns, on for nous, tu or vous, and the small words that glue a sentence together, each read aloud in fr-CA.
 - Added verb cards to flip through: 29 verbs in five tenses, by button, swipe or keyboard.

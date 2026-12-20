@@ -1,8 +1,9 @@
 # Apprendre le français
 
 Quebec French for friends, verbs first. Short lessons on the pronouns, conjugation
-tables you can flip through, and the words for a family Christmas, a job in software
-and a trip to a small Quebec town.
+tables you can flip through with a map from each English helper verb to its French,
+and the words for a family Christmas, a job in software and a trip to a small Quebec
+town.
 
 Live at https://apprendre-le-francais.wishing-well.workers.dev. The repository is on
 GitHub, and GitHub Actions checks every pull request. "Je le sais" marks sync to Neon
