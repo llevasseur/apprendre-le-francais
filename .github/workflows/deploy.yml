@@ -29,8 +29,7 @@ jobs:
       # Writes src/routeTree.gen.ts, which is gitignored, then builds the Worker into dist/.
       - run: pnpm generate
       - run: pnpm build
-      # A missing secret stops the job here, before the migration, and the live Worker keeps
-      # serving the old code. Until a human creates the API token, every run stops here.
+      # Fails before the migration if a secret is missing.
       - name: Check secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -46,8 +45,7 @@ jobs:
           done
           exit "$missing"
       # Migrate before deploying so the new code never runs against an old schema.
-      # A failed migration stops the job and the live Worker keeps serving the old code.
-      # The Worker reads DATABASE_URL from its own secret; this copy is for the migration only.
+      # The Worker reads its own DATABASE_URL secret; this copy is for the migration only.
       - name: Migrate
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
