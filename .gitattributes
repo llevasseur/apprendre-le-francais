@@ -1,0 +1,7 @@
+# `merge=union` keeps the lines from both sides on conflict, with no markers.
+
+# Append-only.
+CHANGELOG.md merge=union
+
+# Generated listings. Run `okq --bundle docs index` afterward to rebuild them.
+docs/**/index.md merge=union

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Français design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,400..900&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  .ds {
+    /* Colour */
+    --bleu: #003da5;        /* Fleurdelisé field */
+    --rouge: #af1e2d;       /* Canadiens red */
+    --nuit: #192168;        /* Canadiens blue, used as ink */
+    --glace: #ffffff;       /* the cross, the ice */
+    --patinoire: #eef2f9;   /* page background, cool not cream */
+    --ligne: #c5d0e6;       /* rules and borders */
+    --encre-2: #4a5385;     /* secondary text */
+    --juste: #1b6b3a;       /* correct answer */
+
+    /* Type */
+    --display: 'Big Shoulders', 'Arial Narrow', sans-serif;
+    --text: 'Gentium Book Plus', Georgia, serif;
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3125rem;
+    --step-2: 1.75rem;
+    --step-3: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
+    --step-4: clamp(3.25rem, 2rem + 6vw, 5.5rem);
+
+    /* Space, 4px base */
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+    --radius-ds: 3px;
+
+    background: var(--patinoire);
+    color: var(--nuit);
+    font-family: var(--text);
+    font-size: var(--step-0);
+    line-height: 1.55;
+    padding: 16px;
+    border-radius: var(--radius, 8px);
+  }
+  .ds * { box-sizing: border-box; }
+  .ds h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: var(--step-2);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin: var(--s7) 0 var(--s4);
+  }
+  .ds h2:first-child { margin-top: var(--s2); }
+  .ds p { margin: 0 0 var(--s3); max-width: 62ch; }
+  .ds .small { font-size: var(--step--1); color: var(--encre-2); }
+
+  /* Palette */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: var(--s3); }
+  .swatch { background: var(--glace); border: 1px solid var(--ligne); border-radius: var(--radius-ds); overflow: hidden; }
+  .swatch i { display: block; height: 64px; }
+  .swatch div { padding: var(--s2) var(--s3) var(--s3); }
+  .swatch b { font-family: var(--display); font-weight: 700; font-size: var(--step-1); display: block; line-height: 1.1; }
+  .swatch span { font-size: var(--step--1); color: var(--encre-2); }
+
+  /* Type specimen */
+  .type { background: var(--glace); border: 1px solid var(--ligne); border-radius: var(--radius-ds); padding: var(--s5); display: grid; gap: var(--s5); }
+  .type .big { font-family: var(--display); font-weight: 900; font-size: var(--step-4); line-height: 0.92; letter-spacing: 0.005em; text-transform: lowercase; margin: 0; max-width: none; }
+  .type .mid { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.1; margin: 0; }
+  .type .read { font-size: var(--step-2); line-height: 1.3; margin: 0; max-width: none; }
+  .cols { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  /* The chandail: the one loud element */
+  .verb { background: var(--glace); border-radius: var(--radius-ds); overflow: hidden; border: 1px solid var(--ligne); max-width: 460px; }
+  .chandail { background: var(--rouge); padding: var(--s5) 0 var(--s5); color: var(--glace); }
+  .chandail .band {
+    background: var(--bleu);
+    border-block: 7px solid var(--glace);
+    padding: var(--s2) var(--s5) var(--s3);
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4);
+  }
+  .chandail .inf { font-family: var(--display); font-weight: 900; font-size: var(--step-4); line-height: 0.95; text-transform: lowercase; }
+  .chandail .count { font-family: var(--display); font-weight: 600; font-size: var(--step-1); opacity: 0.9; white-space: nowrap; }
+  .chandail .gloss { padding: var(--s3) var(--s5) 0; font-style: italic; font-size: var(--step-1); }
+  .tenses { display: flex; gap: var(--s2); padding: var(--s4) var(--s5) 0; flex-wrap: wrap; }
+  .chip {
+    font-family: var(--display); font-weight: 700; font-size: var(--step-0); letter-spacing: 0.02em;
+    padding: 6px 12px; min-height: 40px; border-radius: var(--radius-ds);
+    border: 2px solid var(--bleu); background: var(--glace); color: var(--bleu); cursor: pointer;
+  }
+  .chip[aria-selected='true'] { background: var(--bleu); color: var(--glace); }
+  .chip:focus-visible, .btn:focus-visible, .field:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
+  .conj { width: 100%; border-collapse: collapse; margin: var(--s3) 0 0; }
+  .conj th, .conj td { padding: 10px var(--s5); text-align: left; border-top: 1px solid var(--ligne); vertical-align: baseline; }
+  .conj th { font-family: var(--display); font-weight: 700; font-size: var(--step-1); color: var(--bleu); width: 42%; white-space: nowrap; }
+  .conj td { font-size: var(--step-2); line-height: 1.2; }
+  .conj tr.plural-start th, .conj tr.plural-start td { border-top: 5px solid var(--bleu); }
+  .ex { padding: var(--s4) var(--s5) var(--s5); border-top: 1px solid var(--ligne); }
+  .ex b { font-weight: 700; font-size: var(--step-1); display: block; }
+  .ex span { font-style: italic; color: var(--encre-2); }
+
+  /* Controls */
+  .controls { display: grid; gap: var(--s4); max-width: 460px; }
+  .row { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+  .btn {
+    font-family: var(--display); font-weight: 800; font-size: var(--step-1); letter-spacing: 0.02em;
+    min-height: 48px; padding: 8px 22px; border-radius: var(--radius-ds); border: 2px solid var(--rouge);
+    background: var(--rouge); color: var(--glace); cursor: pointer;
+  }
+  .btn.quiet { background: transparent; color: var(--nuit); border-color: var(--nuit); }
+  .field {
+    font-family: var(--text); font-size: var(--step-2); width: 100%; min-height: 56px; padding: 8px 14px;
+    border: 2px solid var(--nuit); border-radius: var(--radius-ds); background: var(--glace); color: var(--nuit);
+  }
+  .verdict { padding: var(--s3) var(--s4); border-left: 7px solid; background: var(--glace); }
+  .verdict b { font-family: var(--display); font-weight: 800; font-size: var(--step-1); display: block; }
+  .verdict span { font-size: var(--step-1); }
+  .verdict.ok { border-color: var(--juste); } .verdict.ok b { color: var(--juste); }
+  .verdict.no { border-color: var(--rouge); } .verdict.no b { color: var(--rouge); }
+
+  /* Layout sketches */
+  .frames { display: flex; gap: var(--s5); align-items: flex-end; flex-wrap: wrap; }
+  .frame { background: var(--glace); border: 2px solid var(--nuit); border-radius: var(--radius-ds); overflow: hidden; display: grid; }
+  .frame figcaption { font-size: var(--step--1); }
+  .ds figure { margin: 0; display: grid; gap: var(--s2); }
+  .f-phone { width: 96px; height: 172px; grid-template-rows: 14px 1fr 16px; }
+  .f-tab { width: 176px; height: 148px; grid-template-rows: 14px 1fr; grid-template-columns: 1fr; }
+  .f-desk { width: 272px; height: 148px; grid-template-rows: 14px 1fr; }
+  .bar { background: var(--bleu); }
+  .nav { background: var(--nuit); }
+  .body { padding: 8px; display: grid; gap: 6px; align-content: start; }
+  .body.two { grid-template-columns: 1fr 1.4fr; }
+  .body.three { grid-template-columns: 0.7fr 1.5fr 1fr; }
+  .blk { background: var(--patinoire); border: 1px solid var(--ligne); min-height: 22px; }
+  .blk.jersey { background: linear-gradient(var(--rouge) 0 22%, var(--glace) 22% 30%, var(--bleu) 30% 70%, var(--glace) 70% 78%, var(--rouge) 78%); min-height: 34px; border: 0; }
+  .blk.tall { min-height: 64px; }
+</style>
+</head>
+<body>
+<div class="ds">
+
+  <h2>Colour</h2>
+  <p>Blue and white come from the Fleurdelisé, red and the darker blue from the Canadiens sweater. The page sits on a cool ice white.</p>
+  <div class="swatches">
+    <div class="swatch"><i style="background:#003da5"></i><div><b>Bleu</b><span>#003DA5, flag field. Chrome, links, pronouns.</span></div></div>
+    <div class="swatch"><i style="background:#af1e2d"></i><div><b>Rouge</b><span>#AF1E2D, sweater red. Primary action, wrong answer, focus.</span></div></div>
+    <div class="swatch"><i style="background:#192168"></i><div><b>Nuit</b><span>#192168, sweater blue. All body text.</span></div></div>
+    <div class="swatch"><i style="background:#ffffff"></i><div><b>Glace</b><span>#FFFFFF, the cross. Cards and stripes.</span></div></div>
+    <div class="swatch"><i style="background:#eef2f9"></i><div><b>Patinoire</b><span>#EEF2F9, page background.</span></div></div>
+    <div class="swatch"><i style="background:#1b6b3a"></i><div><b>Juste</b><span>#1B6B3A, correct answer only.</span></div></div>
+  </div>
+
+  <h2>Type</h2>
+  <div class="type">
+    <p class="big">être, avoir, aller</p>
+    <div class="cols">
+      <div>
+        <p class="mid">Big Shoulders</p>
+        <p class="small">Headings, verb names, pronouns, buttons. A condensed civic signage face with the build of sweater lettering. Weights 600 to 900.</p>
+      </div>
+      <div>
+        <p class="read">J'achète ça. Où est l'hôtel? Ça coûte combien, le gâteau à la crème?</p>
+        <p class="small">Gentium Book Plus. Every French word and all reading text. SIL drew it for accented Latin, so é, è, ê, ç and œ stay distinct at small sizes.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>The verb card</h2>
+  <p>The sweater band is the one loud element. Everything else stays flat and quiet. A thick blue rule splits singular from plural.</p>
+  <div class="verb">
+    <div class="chandail">
+      <div class="band"><span class="inf">être</span><span class="count">1 / 29</span></div>
+      <div class="gloss">to be</div>
+    </div>
+    <div class="tenses">
+      <button class="chip" aria-selected="true">Présent</button>
+      <button class="chip">Passé composé</button>
+      <button class="chip">Imparfait</button>
+    </div>
+    <table class="conj">
+      <tr><th>je</th><td>suis</td></tr>
+      <tr><th>tu</th><td>es</td></tr>
+      <tr><th>il, elle, on</th><td>est</td></tr>
+      <tr class="plural-start"><th>nous</th><td>sommes</td></tr>
+      <tr><th>vous</th><td>êtes</td></tr>
+      <tr><th>ils, elles</th><td>sont</td></tr>
+    </table>
+    <div class="ex"><b>Je suis fatigué.</b><span>I am tired.</span></div>
+  </div>
+
+  <h2>Controls and feedback</h2>
+  <div class="controls">
+    <div class="row"><button class="btn">Check answer</button><button class="btn quiet">Next verb</button></div>
+    <input class="field" value="nous sommes" aria-label="Sample answer field" />
+    <div class="verdict ok"><b>Correct</b><span>nous sommes</span></div>
+    <div class="verdict no"><b>Not quite</b><span>vous êtes</span></div>
+  </div>
+
+  <h2>Layout at three widths</h2>
+  <div class="frames">
+    <figure>
+      <div class="frame f-phone"><div class="bar"></div><div class="body"><div class="blk jersey"></div><div class="blk tall"></div></div><div class="nav"></div></div>
+      <figcaption class="small">Phone, under 600px. One column, tabs at the bottom.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame f-tab"><div class="bar"></div><div class="body two"><div class="blk tall"></div><div><div class="blk jersey"></div><div class="blk tall" style="margin-top:6px"></div></div></div></div>
+      <figcaption class="small">Tablet, 600 to 960px. Verb list beside the card, tabs move to the top bar.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame f-desk"><div class="bar"></div><div class="body three"><div class="blk tall"></div><div><div class="blk jersey"></div><div class="blk tall" style="margin-top:6px"></div></div><div class="blk tall"></div></div></div>
+      <figcaption class="small">Desktop, over 960px. Verb list, card, then all five tenses side by side.</figcaption>
+    </figure>
+  </div>
+
+</div>
+</body>
+</html>

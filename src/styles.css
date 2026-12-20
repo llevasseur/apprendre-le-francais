@@ -1,0 +1,105 @@
+/*
+ * Design tokens. The source of truth is docs/design/design-system.md.
+ * Change a value there and here in the same commit.
+ */
+:root {
+  /* Colour: the Fleurdelisé and the Canadiens sweater. */
+  --bleu: #003da5;
+  --rouge: #af1e2d;
+  --nuit: #192168;
+  --glace: #ffffff;
+  --patinoire: #eef2f9;
+  --ligne: #c5d0e6;
+  --encre-2: #4a5385;
+  --juste: #1b6b3a;
+
+  /* Type */
+  --font-display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --font-text: "Gentium Book Plus", Georgia, serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
+  --step-4: clamp(3.25rem, 2rem + 6vw, 5.5rem);
+
+  /* Space, on a 4px base. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius: 3px;
+  --measure: 62ch;
+  --page-max: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--patinoire);
+  color: var(--nuit);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 0.92;
+}
+
+h2 {
+  font-size: var(--step-2);
+  font-weight: 800;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--bleu);
+}
+
+:focus-visible {
+  outline: 3px solid var(--rouge);
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 600px) {
+  .page {
+    padding-inline: var(--space-6);
+  }
+}

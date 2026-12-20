@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Français, flag cross alternative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,400..900&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  .ds {
+    --bleu: #003da5; --rouge: #af1e2d; --nuit: #192168; --glace: #ffffff;
+    --patinoire: #eef2f9; --ligne: #c5d0e6; --encre-2: #4a5385;
+    --display: 'Big Shoulders', 'Arial Narrow', sans-serif;
+    --text: 'Gentium Book Plus', Georgia, serif;
+    background: var(--patinoire); color: var(--nuit); font-family: var(--text);
+    font-size: 1.0625rem; line-height: 1.55; padding: 16px; border-radius: var(--radius, 8px);
+  }
+  .ds * { box-sizing: border-box; }
+  .ds h2 { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1.05; margin: 8px 0 12px; }
+  .ds h3 { font-family: var(--display); font-weight: 700; font-size: 1.3125rem; margin: 0 0 8px; }
+  .ds p { margin: 0 0 12px; max-width: 62ch; }
+  .pair { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; margin-top: 16px; }
+
+  /* The flag: four blue quadrants, the white cross is the gap between them */
+  .flag { background: var(--glace); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-radius: 3px; overflow: hidden; }
+  .q { background: var(--bleu); color: var(--glace); padding: 16px; min-width: 0; }
+  .q.name { display: flex; align-items: flex-end; min-height: 108px; container-type: inline-size; }
+  .inf { font-family: var(--display); font-weight: 900; font-size: min(4.25rem, calc(100cqi / (var(--len) * 0.47))); line-height: 0.9; text-transform: lowercase; }
+  .q.meta { display: flex; flex-direction: column; justify-content: space-between; }
+  .gloss { font-style: italic; font-size: 1.3125rem; line-height: 1.2; }
+  .count { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; opacity: 0.85; }
+  .q dl { margin: 0; display: grid; gap: 12px; }
+  .q dt { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; letter-spacing: 0.02em; opacity: 0.85; line-height: 1.1; }
+  .q dd { margin: 0; font-size: 1.625rem; line-height: 1.15; overflow-wrap: anywhere; }
+
+  .tenses { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
+  .chip { font-family: var(--display); font-weight: 700; font-size: 1.0625rem; letter-spacing: 0.02em; padding: 6px 12px; min-height: 40px; border-radius: 3px; border: 2px solid var(--nuit); background: transparent; color: var(--nuit); }
+  .chip[aria-selected='true'] { background: var(--rouge); border-color: var(--rouge); color: var(--glace); }
+  .ex { margin-top: 12px; padding-left: 12px; border-left: 5px solid var(--rouge); }
+  .ex b { display: block; font-size: 1.3125rem; }
+  .ex span { font-style: italic; color: var(--encre-2); }
+  .small { font-size: 0.875rem; color: var(--encre-2); }
+</style>
+</head>
+<body>
+<div class="ds">
+  <h2>Alternative: the flag's cross leads</h2>
+  <p>The verb card is the Fleurdelisé. Four blue quadrants, and the white cross is the gap between them. Singular sits left of the cross, plural right. Red drops back to the selected tense and the example rule.</p>
+
+  <div class="pair">
+    <div>
+      <h3>Short forms</h3>
+      <div class="flag">
+        <div class="q name"><span class="inf" style="--len:4">être</span></div>
+        <div class="q meta"><span class="gloss">to be</span><span class="count">1 / 29</span></div>
+        <div class="q"><dl>
+          <div><dt>je</dt><dd>suis</dd></div>
+          <div><dt>tu</dt><dd>es</dd></div>
+          <div><dt>il, elle, on</dt><dd>est</dd></div>
+        </dl></div>
+        <div class="q"><dl>
+          <div><dt>nous</dt><dd>sommes</dd></div>
+          <div><dt>vous</dt><dd>êtes</dd></div>
+          <div><dt>ils, elles</dt><dd>sont</dd></div>
+        </dl></div>
+      </div>
+      <div class="tenses">
+        <button class="chip" aria-selected="true">Présent</button>
+        <button class="chip">Passé composé</button>
+        <button class="chip">Imparfait</button>
+      </div>
+      <div class="ex"><b>Je suis fatigué.</b><span>I am tired.</span></div>
+    </div>
+
+    <div>
+      <h3>The longest forms</h3>
+      <div class="flag">
+        <div class="q name"><span class="inf" style="--len:10">comprendre</span></div>
+        <div class="q meta"><span class="gloss">to understand</span><span class="count">21 / 29</span></div>
+        <div class="q"><dl>
+          <div><dt>je</dt><dd>vais comprendre</dd></div>
+          <div><dt>tu</dt><dd>vas comprendre</dd></div>
+          <div><dt>il, elle, on</dt><dd>va comprendre</dd></div>
+        </dl></div>
+        <div class="q"><dl>
+          <div><dt>nous</dt><dd>allons comprendre</dd></div>
+          <div><dt>vous</dt><dd>allez comprendre</dd></div>
+          <div><dt>ils, elles</dt><dd>vont comprendre</dd></div>
+        </dl></div>
+      </div>
+      <div class="tenses">
+        <button class="chip">Présent</button>
+        <button class="chip" aria-selected="true">Futur proche</button>
+      </div>
+      <p class="small" style="margin-top:12px">Worst case for this layout: a ten-letter verb in a two-word tense.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
