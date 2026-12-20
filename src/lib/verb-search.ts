@@ -22,12 +22,15 @@ function pronounIndex(value: unknown): number | undefined {
     : undefined;
 }
 
-/** Keeps only the params that name a real verb, tense and pronoun row; drops the rest. */
+/**
+ * Keeps only the params that name a real verb, tense and pronoun row. Every key is returned,
+ * set to `undefined` when invalid, because the router merges this over the root route's raw
+ * search and an absent key would let the raw value through.
+ */
 export function validateVerbSearch(search: Record<string, unknown>): VerbSearch {
-  const result: VerbSearch = {};
-  if (typeof search.verb === 'string' && verbById(search.verb)) result.verb = search.verb;
-  if (isTenseId(search.tense)) result.tense = search.tense;
-  const pronoun = pronounIndex(search.pronoun);
-  if (pronoun !== undefined) result.pronoun = pronoun;
-  return result;
+  return {
+    verb: typeof search.verb === 'string' && verbById(search.verb) ? search.verb : undefined,
+    tense: isTenseId(search.tense) ? search.tense : undefined,
+    pronoun: pronounIndex(search.pronoun),
+  };
 }
