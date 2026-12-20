@@ -17,9 +17,11 @@
     "format": "biome check --write .",
     "check": "biome check .",
     "docs:check": "okq --bundle docs index --check",
+    "verbs:print": "node scripts/print-verb-forms.ts",
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
+    "@tanstack/react-hotkeys": "1.0.1",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "react": "^19.2.0",
