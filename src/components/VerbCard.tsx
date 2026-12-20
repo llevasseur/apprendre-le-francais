@@ -18,7 +18,7 @@ type VerbCardProps = {
   onTense: (tense: TenseId) => void;
   onPronoun: (index: number) => void;
   onFlip: (step: 1 | -1) => void;
-  /** Slot at the end of the band for a per-verb mark keyed by `verb.id`, such as "je le sais". */
+  /** Slot at the end of the band for a per-verb mark keyed by `verb.id`. */
   mark?: ReactNode;
 };
 

@@ -3,13 +3,13 @@ import type { Verb } from '../data/verbs.ts';
 import { conjugate, type TenseId, withPronoun } from './conjugate.ts';
 
 export type VerbRow = {
-  /** The row's pronoun as it is spoken, unique per row: "je", "tu", "on"... */
+  /** The row's pronoun as it is spoken, unique per row. */
   pronoun: string;
   /** Pronoun label for the row, shortened to "j'" where je elides. */
   label: string;
   /** The verb part alone, agreement marks included. */
   form: string;
-  /** Pronoun and form together, as it is said: "j'ai été", "on est allé(e)". */
+  /** Pronoun and form together, as it is said. */
   phrase: string;
 };
 
