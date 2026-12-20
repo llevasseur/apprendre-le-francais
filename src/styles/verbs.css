@@ -1,0 +1,436 @@
+/*
+ * /verbes: the sweater-band verb card and the quiet page around it.
+ * Tokens come from src/styles.css; see "The verb card" in docs/design/design-system.md.
+ */
+
+.verb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Page layout: under 600px the card alone, with a picker above it. */
+.verbes {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "main";
+  align-items: start;
+}
+
+.verbes-head {
+  grid-area: head;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.verbes-head h1 {
+  font-size: var(--step-3);
+  font-weight: 800;
+}
+
+.verbes-hint {
+  color: var(--encre-2);
+  font-size: var(--step--1);
+}
+
+.verbes-keys {
+  display: none;
+}
+
+.verbes-main {
+  grid-area: main;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 520px;
+}
+
+.verb-list,
+.tense-tables {
+  display: none;
+}
+
+/* Previous and next, with the picker between them under 600px. */
+.verbes-flip {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.verbes-flip-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--nuit);
+  border-radius: var(--radius);
+  color: var(--nuit);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.verbes-flip-name {
+  display: none;
+}
+
+.verb-picker {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.verb-picker-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--nuit);
+  border-radius: var(--radius);
+  background: var(--glace);
+  color: var(--nuit);
+  font-family: var(--font-text);
+  font-size: var(--step-1);
+}
+
+/* The card: the one loud element. */
+.verb-card {
+  background: var(--glace);
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* Vertical scrolling stays with the browser; horizontal travel becomes a swipe. */
+  touch-action: pan-y;
+}
+
+.verb-card-chandail {
+  background: var(--rouge);
+  color: var(--glace);
+  padding: var(--space-5) 0;
+}
+
+.verb-card-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  padding: var(--space-2) var(--space-5) var(--space-3);
+  background: var(--bleu);
+  border-block: 7px solid var(--glace);
+}
+
+.verb-card-name {
+  min-width: 0;
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+
+.verb-card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-inline-start: auto;
+}
+
+.verb-card-count {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.verb-card-gloss {
+  padding: var(--space-3) var(--space-5) 0;
+  font-size: var(--step-1);
+  font-style: italic;
+}
+
+.verb-card-tenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.verb-card-chip {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 2px solid var(--bleu);
+  border-radius: var(--radius);
+  background: var(--glace);
+  color: var(--bleu);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.verb-card-chip[aria-selected="true"] {
+  background: var(--bleu);
+  color: var(--glace);
+}
+
+.verb-card-table {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+}
+
+.verb-card-table th,
+.verb-card-table td {
+  padding: 6px var(--space-2);
+  border-top: 1px solid var(--ligne);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.verb-card-table th {
+  width: 38%;
+  padding-inline-start: var(--space-2);
+}
+
+.verb-card-table td {
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+
+.verb-card-table tr.verb-card-plural > * {
+  border-top: 5px solid var(--bleu);
+}
+
+.verb-card-table tr[data-active] {
+  background: var(--patinoire);
+}
+
+.verb-card-table tr[data-active] > :first-child {
+  box-shadow: inset 5px 0 0 var(--rouge);
+}
+
+.verb-card-pronoun {
+  min-height: 40px;
+  width: 100%;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--bleu);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.verb-card-pronoun[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.verb-card-table td.verb-card-say {
+  width: 1%;
+  padding-inline-end: var(--space-3);
+}
+
+.verb-card-example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--ligne);
+}
+
+.verb-card-example-fr {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.verb-card-example-en {
+  color: var(--encre-2);
+  font-style: italic;
+}
+
+@media (hover: hover) {
+  .verbes-flip-link:hover,
+  .verb-list-link:hover {
+    background: var(--glace);
+  }
+
+  .verb-card-pronoun:hover {
+    background: var(--patinoire);
+  }
+}
+
+/* The verb list, from 600px. */
+.verb-list {
+  grid-area: list;
+  gap: var(--space-4);
+}
+
+.verb-list-heading {
+  margin-bottom: var(--space-1);
+  color: var(--encre-2);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.verb-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.verb-list-link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border-left: 4px solid transparent;
+  color: var(--nuit);
+  font-size: var(--step-0);
+  text-decoration: none;
+}
+
+.verb-list-link[aria-current="page"] {
+  border-left-color: var(--rouge);
+  background: var(--glace);
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+/* All five tenses of the current verb, over 960px. */
+.tense-tables {
+  grid-area: tables;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.tense-table {
+  border-collapse: collapse;
+  background: var(--glace);
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+.tense-table caption {
+  padding: 0 0 var(--space-1);
+  color: var(--bleu);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 700;
+  text-align: left;
+}
+
+.tense-table th,
+.tense-table td {
+  padding: var(--space-1) var(--space-2);
+  border-top: 1px solid var(--ligne);
+  text-align: left;
+}
+
+.tense-table th {
+  color: var(--bleu);
+  font-family: var(--font-display);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tense-table tr.tense-table-plural > * {
+  border-top: 3px solid var(--bleu);
+}
+
+.tense-table tr[data-active] {
+  background: var(--patinoire);
+}
+
+@media (min-width: 600px) {
+  .verbes {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      "list main";
+  }
+
+  .verb-list {
+    display: grid;
+  }
+
+  .verb-picker {
+    display: none;
+  }
+
+  .verbes-flip {
+    justify-content: space-between;
+  }
+
+  .verbes-flip-name {
+    display: inline;
+  }
+
+  .verb-card-tenses {
+    padding-inline: var(--space-5);
+  }
+
+  .verb-card-table th {
+    padding-inline-start: var(--space-4);
+  }
+
+  .verb-card-table td {
+    padding-inline: var(--space-3);
+  }
+
+  .verb-card-example {
+    padding-inline-end: var(--space-4);
+  }
+}
+
+@media (min-width: 960px) {
+  .verbes {
+    grid-template-columns: 10rem minmax(0, 30rem) minmax(0, 1fr);
+    grid-template-areas:
+      "head head head"
+      "list main tables";
+  }
+
+  .verbes-keys {
+    display: inline;
+  }
+
+  .tense-tables {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .verbes-flip-link,
+  .verb-list-link,
+  .verb-card-chip,
+  .verb-card-pronoun {
+    transition: background-color var(--motion-quick) ease-out;
+  }
+}

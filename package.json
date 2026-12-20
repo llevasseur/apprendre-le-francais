@@ -15,13 +15,21 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome lint .",
     "format": "biome check --write .",
-    "check": "biome check .",
+    "check": "biome check . && pnpm check:words",
+    "check:words": "node scripts/check-word-ids.ts",
     "docs:check": "okq --bundle docs index --check",
+    "verbs:print": "node scripts/print-verb-forms.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.ts",
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@tanstack/react-hotkeys": "1.0.1",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
+    "@tanstack/react-store": "^0.11.4",
+    "drizzle-orm": "^0.45.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -33,6 +41,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "wrangler": "^4.70.0"

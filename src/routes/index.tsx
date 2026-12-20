@@ -1,17 +1,33 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { CarryLink } from '../components/CarryLink.tsx';
 import { verbs } from '../data/verbs.ts';
+import { sections } from '../lib/sections.ts';
 
 export const Route = createFileRoute('/')({ component: Home });
 
-// Placeholder until the verb card design is chosen. See docs/design/design-system.md.
 function Home() {
   return (
-    <main className='page'>
-      <h1 lang='fr'>apprendre le français</h1>
-      <p>
-        Quebec French for friends, verbs first. The lessons are on their way: {verbs.length} verbs in five tenses, the
-        pronouns, and the words to point with.
-      </p>
-    </main>
+    <>
+      <section className='intro'>
+        <h1 lang='fr'>salut!</h1>
+        <p>
+          Quebec French for friends, verbs first. Learn the pronouns, flip through {verbs.length} verbs in five tenses,
+          then pick up the words for Christmas with the family, for talking about work, and for a trip to a small town.
+        </p>
+      </section>
+      <ul className='section-cards'>
+        {sections.map((section) => (
+          <li key={section.id}>
+            <Link to={section.path} className='section-card'>
+              <span className='section-card-fr' lang='fr'>
+                {section.fr}
+              </span>
+              <span className='section-card-en'>{section.en}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <CarryLink />
+    </>
   );
 }
