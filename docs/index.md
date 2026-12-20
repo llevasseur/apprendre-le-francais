@@ -18,7 +18,6 @@ Folders: `adrs/` (decisions), `features/` (specs).
 
 - [adrs/](adrs/)
 - [design/](design/)
-- [plans/](plans/)
 - [workflows/](workflows/)
 
 ### Concepts
