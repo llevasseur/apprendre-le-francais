@@ -83,7 +83,6 @@ what you report back.
 
 | # | Task | Plan | Branch | Status | Note |
 |---|------|------|--------|--------|------|
-| 07 | deploy | [site-up-07-deploy](site-up-07-deploy.md) | `task/site-up-07-deploy` | in-progress | |
 | zz | retire-done-plans | [site-up-zz-retire-done-plans](site-up-zz-retire-done-plans.md) | `task/site-up-zz-retire-done-plans` | todo | Final ticket — deletes every plan. Execute last. |
 
 <!--
@@ -107,6 +106,13 @@ nothing else removes them, so without it they outlive the campaign permanently.
 ## Completed
 
 <!-- newest first; one entry appended per task completion -->
+
+### site-up-07 — Cloudflare Worker deploy and Neon provisioning · 2026-12-20
+
+**Built:** `.github/workflows/deploy.yml` copies colour-and-beauty: pinned SHAs and a non-cancelling `production-deploy` group. It installs and builds, checks the three secrets, runs `pnpm db:migrate`, then runs `wrangler deploy --message "main at <sha7>"`. `wrangler.jsonc` now sets `workers_dev` and observability. The production Neon project `apprendre-le-francais` (`twilight-mouse-32670573`, aws-us-east-2) is migrated. The Worker secret `DATABASE_URL` and the GitHub secrets `DATABASE_URL` and `CLOUDFLARE_ACCOUNT_ID` are set. The first deploy, from the ticket branch, is live at https://apprendre-le-francais.wishing-well.workers.dev, and a live mark round-tripped to Neon. PR #8, `711eef5`.
+**Key files:** `.github/workflows/deploy.yml`, `wrangler.jsonc`
+**Docs:** `README.md` Deploy section, the Deploy section of `docs/workflows/cicd.md`, `AGENTS.md` Build and Layout, and the `CHANGELOG.md` 2026-12-20 entry
+**Follow-ups / deviations:** A human must create the `CLOUDFLARE_API_TOKEN` repository secret (Workers Scripts: Edit, Account Settings: Read). Until then, every push to `main` stops the deploy at its secrets check. Production Neon holds one test row (`savoir`) from verify. `/favicon.ico` returns 404.
 
 ### site-up-06 — Progress marks saved to Neon · 2026-12-20
 
