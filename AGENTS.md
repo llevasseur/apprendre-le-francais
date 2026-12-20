@@ -11,7 +11,10 @@ in the learner's browser and syncs to Neon Postgres under an anonymous learner i
 - `src/routes`: TanStack Router file routes. `__root.tsx` is the HTML shell and adopts a
   `?learner=` carry link.
 - `src/data`: lesson content as typed data. `verbs.ts` holds each verb's present forms,
-  participle and stems. Write Quebec usage, and check every form before committing it.
+  participle and stems, plus an optional `tail` (avoir besoin de) and `impersonal` flag
+  (falloir). `english-helpers.ts` maps each English helper verb to its French card or
+  tense. Write Quebec usage, and check every form before committing it. Never rename a
+  shipped verb `id`, because progress marks are keyed by it (ADR 0004).
 - `src/components`: shared React components. `SpeakButton.tsx` is the only speak control,
   and `KnownToggle.tsx` is the "je le sais" mark.
 - `src/lib`: helpers. `conjugate.ts` builds the other tenses from the verb data.

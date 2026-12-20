@@ -9,7 +9,7 @@ export const tenses: readonly Tense[] = [
   { id: 'present', name: 'Présent', meaning: 'I do, I am doing' },
   { id: 'passe', name: 'Passé composé', meaning: 'I did' },
   { id: 'imparfait', name: 'Imparfait', meaning: 'I was doing, I used to' },
-  { id: 'futur', name: 'Futur proche', meaning: 'I am going to' },
+  { id: 'futur', name: 'Futur proche', meaning: 'I am going to, I will' },
   { id: 'conditionnel', name: 'Conditionnel', meaning: 'I would' },
 ];
 
@@ -29,8 +29,18 @@ function required(id: string): Verb {
   return verb;
 }
 
-/** The verb part of each row, without its pronoun. */
+/** The il / elle / on row, the only one an impersonal verb uses. */
+export const IMPERSONAL_ROW = 2;
+
+/** The verb part of each row, without its pronoun. An impersonal verb's unused rows are empty. */
 export function conjugate(verb: Verb, tense: TenseId): Forms {
+  const forms = verbForms(verb, tense);
+  // The futur proche ends with the infinitive, which already carries the tail.
+  const tail = verb.tail && tense !== 'futur' ? ` ${verb.tail}` : '';
+  return map((i) => (verb.impersonal && i !== IMPERSONAL_ROW ? '' : `${forms[i]}${tail}`));
+}
+
+function verbForms(verb: Verb, tense: TenseId): Forms {
   switch (tense) {
     case 'present':
       return verb.present;

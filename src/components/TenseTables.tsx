@@ -1,6 +1,7 @@
 import type { Verb } from '../data/verbs.ts';
 import { tenses } from '../lib/conjugate.ts';
 import { verbRows } from '../lib/verb-rows.ts';
+import { NoForm } from './VerbCard.tsx';
 
 type TenseTablesProps = { verb: Verb; pronoun?: number };
 
@@ -18,7 +19,7 @@ export function TenseTables({ verb, pronoun }: TenseTablesProps) {
                 className={index === 3 ? 'tense-table-plural' : undefined}
                 data-active={pronoun === index ? '' : undefined}>
                 <th scope='row'>{row.label}</th>
-                <td>{row.form}</td>
+                <td>{row.used ? row.form : <NoForm verb={verb.infinitive} />}</td>
               </tr>
             ))}
           </tbody>
