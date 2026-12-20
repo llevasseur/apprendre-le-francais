@@ -6,10 +6,12 @@ type SpeakButtonProps = {
   text: string;
   /** What the button names for a screen reader, when it differs from `text`. */
   label?: string;
+  /** `quiet` drops the border, for a button inside a table row or under a word. */
+  variant?: 'quiet';
 };
 
 /** Reads French aloud. Renders nothing where the browser has no speech synthesis. */
-export function SpeakButton({ text, label = text }: SpeakButtonProps) {
+export function SpeakButton({ text, label = text, variant }: SpeakButtonProps) {
   // canSpeak is always false on the server, so decide after hydration to keep the markup identical.
   const [available, setAvailable] = useState(false);
   useEffect(() => {
@@ -20,7 +22,14 @@ export function SpeakButton({ text, label = text }: SpeakButtonProps) {
 
   const name = `Écouter « ${label} »`;
   return (
-    <button type='button' className='speak-button' lang='fr' aria-label={name} title={name} onClick={() => speak(text)}>
+    <button
+      type='button'
+      className='speak-button'
+      data-variant={variant}
+      lang='fr'
+      aria-label={name}
+      title={name}
+      onClick={() => speak(text)}>
       <svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' focusable='false'>
         <path d='M4 9v6h4l5 4V5L8 9H4z' fill='currentColor' />
         <path

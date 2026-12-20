@@ -1,9 +1,9 @@
 import { type KeyboardEvent, type ReactNode, useRef } from 'react';
 import type { Verb } from '../data/verbs.ts';
 import { plain, type TenseId, tenses } from '../lib/conjugate.ts';
-import { speak } from '../lib/speak.ts';
 import { verbRows } from '../lib/verb-rows.ts';
 import { useVerbSwipe } from '../lib/verb-swipe.ts';
+import { SpeakButton } from './SpeakButton.tsx';
 
 type VerbCardProps = {
   verb: Verb;
@@ -87,7 +87,7 @@ export function VerbCard({
                   <td lang='fr'>{row.form}</td>
                   {canSpeak ? (
                     <td className='verb-card-say'>
-                      <VerbSpeakButton text={plain(row.phrase)} />
+                      <SpeakButton text={plain(row.phrase)} variant='quiet' />
                     </td>
                   ) : null}
                 </tr>
@@ -104,7 +104,7 @@ export function VerbCard({
           </p>
           <p className='verb-card-example-en'>{verb.example.en}</p>
         </div>
-        {canSpeak ? <VerbSpeakButton text={plain(verb.example.fr)} /> : null}
+        {canSpeak ? <SpeakButton text={plain(verb.example.fr)} variant='quiet' /> : null}
       </footer>
     </article>
   );
@@ -157,22 +157,5 @@ function TenseChips({ tense, onTense }: { tense: TenseId; onTense: (tense: Tense
         );
       })}
     </div>
-  );
-}
-
-function VerbSpeakButton({ text }: { text: string }) {
-  return (
-    <button type='button' className='verb-card-speak' aria-label={`Say “${text}”`} onClick={() => speak(text)}>
-      <svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true' focusable='false'>
-        <path d='M4 9v6h4l5 4V5L8 9H4z' fill='currentColor' />
-        <path
-          d='M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12'
-          fill='none'
-          stroke='currentColor'
-          strokeWidth='2'
-          strokeLinecap='round'
-        />
-      </svg>
-    </button>
   );
 }

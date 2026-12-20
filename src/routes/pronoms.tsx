@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { KnownToggle } from '../components/KnownToggle.tsx';
 import { SpeakButton } from '../components/SpeakButton.tsx';
 import {
   glueWords,
@@ -81,6 +82,7 @@ function PronounItem({ card }: { card: PronounCard }) {
           {card.fr}
         </h3>
         <SpeakButton text={card.fr} />
+        <KnownToggle kind='pronoun' itemId={card.id} label={card.fr} />
       </div>
       <p className='pronoun-en'>{card.en}</p>
       <p className='pronoun-stressed'>
