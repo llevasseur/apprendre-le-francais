@@ -8,9 +8,9 @@ import {
   useRouter,
 } from '@tanstack/react-router';
 import { type ReactNode, useEffect } from 'react';
+import { SectionNav } from '../components/SectionNav.tsx';
 import { isLearnerId } from '../lib/marks.ts';
 import { startProgress } from '../lib/progress.ts';
-import { sections } from '../lib/sections.ts';
 import appCss from '../styles.css?url';
 
 const FONTS_URL =
@@ -58,17 +58,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               </span>
               apprendre le français
             </Link>
-            <nav className='tabs' aria-label='Sections'>
-              <ul>
-                {sections.map((section) => (
-                  <li key={section.id}>
-                    <Link to={section.path} className='tab' lang='fr'>
-                      {section.tab}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <SectionNav />
           </div>
         </header>
         <main className='page'>{children}</main>
