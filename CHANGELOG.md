@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- Added the adverbs page: 36 adverbs for when, where, how, how much and yes or no, Quebec ones like asteure, tantôt and pantoute included, with where each goes in a sentence.
+- On a phone the bottom bar keeps Pronoms, Verbes and Adverbes, and a "Plus" tab opens a sheet listing every section, so the bar has room for more pages.
+
 ## 2026-12-20
 
 - Added falloir, avoir besoin de and oser to the helper verb cards, for 32 verbs. Falloir shows only its il row: il faut.
