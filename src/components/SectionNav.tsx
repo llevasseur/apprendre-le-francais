@@ -38,7 +38,6 @@ export function SectionNav() {
   const closeSheet = () => sheetRef.current?.close();
 
   // A click that lands on the dialog itself, not on its panel, is a click on the backdrop.
-  // Escape closes a modal dialog natively, so the keyboard needs no handler of its own.
   useEffect(() => {
     const sheet = sheetRef.current;
     if (!sheet) return;
