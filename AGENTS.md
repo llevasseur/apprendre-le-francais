@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Apprendre le français is a small website that teaches Quebec French to the owner and
-their friends: pronouns, verb conjugations to flip through, and vocabulary for family
+their friends: pronouns, verb conjugations to flip through, adverbs, and vocabulary for family
 Christmas, work in software, and travel in small-town Quebec. No accounts. Progress saves
 in the learner's browser and syncs to Neon Postgres under an anonymous learner id
 (ADR 0004).
@@ -13,10 +13,13 @@ in the learner's browser and syncs to Neon Postgres under an anonymous learner i
 - `src/data`: lesson content as typed data. `verbs.ts` holds each verb's present forms,
   participle and stems, plus an optional `tail` (avoir besoin de) and `impersonal` flag
   (falloir). `english-helpers.ts` maps each English helper verb to its French card or
-  tense. Write Quebec usage, and check every form before committing it. Never rename a
-  shipped verb `id`, because progress marks are keyed by it (ADR 0004).
+  tense. `words/` holds the `/mots` themes and `adverbes.ts`, which share the word cards
+  and one id space. Write Quebec usage, and check every form before committing it. Never
+  rename a shipped verb or word `id`, because progress marks are keyed by it (ADR 0004).
 - `src/components`: shared React components. `SpeakButton.tsx` is the only speak control,
-  and `KnownToggle.tsx` is the "je le sais" mark.
+  `KnownToggle.tsx` is the "je le sais" mark, and `SectionNav.tsx` is the section tabs
+  with the phone's "Plus" sheet. Mark a section `pinned` in `src/lib/sections.ts` to give
+  it a tab in the phone's bottom bar.
 - `src/lib`: helpers. `conjugate.ts` builds the other tenses from the verb data.
   `speak.ts` reads French aloud with the browser's fr-CA voice. `progress.ts` is the
   TanStack Store of marks, kept in `localStorage` and synced to the server.

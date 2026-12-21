@@ -12,7 +12,8 @@ function Home() {
         <h1 lang='fr'>salut!</h1>
         <p>
           Quebec French for friends, verbs first. Learn the pronouns, flip through {verbs.length} verbs in five tenses,
-          then pick up the words for Christmas with the family, for talking about work, and for a trip to a small town.
+          add the adverbs that say when, where and how, then pick up the words for Christmas with the family, for
+          talking about work, and for a trip to a small town.
         </p>
       </section>
       <ul className='section-cards'>

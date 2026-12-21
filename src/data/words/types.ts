@@ -1,5 +1,8 @@
 import type { Theme } from '../../lib/sections.ts';
 
+/** A vocabulary theme under /mots, or the adverbs page, which shares the word cards. */
+export type WordSetId = Theme | 'adverbes';
+
 export type Example = {
   fr: string;
   en: string;
@@ -7,10 +10,10 @@ export type Example = {
 
 export type Word = {
   /**
-   * Stable key, prefixed with the theme. It never changes once shipped, even when `fr` is
+   * Stable key, prefixed with its word set. It never changes once shipped, even when `fr` is
    * corrected, because saved progress is keyed by it (ADR 0004).
    */
-  id: `${Theme}-${string}`;
+  id: `${WordSetId}-${string}`;
   /** The word or phrase, masculine form first when it has two. */
   fr: string;
   /** The feminine form, for a word that changes with gender. Shown as "fr, feminine". */
@@ -31,7 +34,7 @@ export type WordGroup = {
 };
 
 export type ThemeWords = {
-  theme: Theme;
+  theme: WordSetId;
   intro: string;
   groups: readonly WordGroup[];
 };

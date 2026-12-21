@@ -2,7 +2,7 @@
 
 Quebec French for friends, verbs first. Short lessons on the pronouns, conjugation
 tables you can flip through with a map from each English helper verb to its French,
-and the words for a family Christmas, a job in software and a trip to a small Quebec
+the adverbs that say when, where and how, and the words for a family Christmas, a job in software and a trip to a small Quebec
 town.
 
 Live at https://apprendre-le-francais.wishing-well.workers.dev. The repository is on
@@ -33,7 +33,7 @@ browser. To sync them to Neon locally, copy `.dev.vars.example` to `.dev.vars`, 
 | `pnpm build`       | Production build                                                             |
 | `pnpm typecheck`   | `tsc --noEmit`                                                               |
 | `pnpm check`       | Biome lint and format check, then `pnpm check:words`                         |
-| `pnpm check:words` | Fails on a repeated vocabulary id or one without its theme prefix            |
+| `pnpm check:words` | Fails on a repeated word id, adverbs included, or one without its set prefix |
 | `pnpm format`      | Fixes what Biome reports                                                     |
 | `pnpm docs:check`  | Checks the `docs/` listings, needs [okq](https://github.com/mikevalstar/okq) |
 | `pnpm verbs:print` | Prints every generated verb form, to check against conjugation tables        |

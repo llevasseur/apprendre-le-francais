@@ -59,8 +59,12 @@ Verb names are lowercase. Do not set labels in capitals.
 The top bar is `--bleu`, at least `--bar-height` (56px) tall, and carries the wordmark.
 Under 600px the section tabs sit in a fixed `--nuit` bar at the bottom, each
 `--tab-height` (48px) tall, padded by the safe-area inset. The page leaves room below
-for that bar. From 600px the tabs move into the top bar. Hover transitions take
-`--motion-quick` (120ms).
+for that bar. The bar holds only the sections marked `pinned` in `src/lib/sections.ts`,
+then a "Plus" tab. "Plus" opens a sheet that rises from the bottom edge, a `<dialog>` with
+a `--rouge` top edge that lists every section, so a new section never crowds the bar.
+When the open page has no tab of its own, "Plus" takes its name and the current-tab
+style. From 600px every section has a tab in the top bar, and "Plus" is hidden. Hover
+transitions take `--motion-quick` (120ms).
 
 ### Stylesheets
 
